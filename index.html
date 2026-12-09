@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Воздух Алматы</title>
+<style>
+:root{--bg:#f4f5f3;--card:#fff;--ink:#1b2024;--muted:#5d666d;--line:#dde1e0;--aqi:#d9382c;--good:#2f8f4e;--bad:#d9382c;--font:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;--mono:ui-monospace,Menlo,Consolas,monospace}
+@media (prefers-color-scheme:dark){:root{--bg:#12161a;--card:#1b2127;--ink:#e8ecee;--muted:#9aa5ad;--line:#2d363d;--good:#5bc47d;--bad:#ff6b5e;color-scheme:dark}}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font-family:var(--font);font-size:16px;line-height:1.45}
+h1,h2{margin:0;text-wrap:balance}
+.num{font-family:var(--mono);font-variant-numeric:tabular-nums}
+.wrap{max-width:880px;margin:0 auto;padding:20px 16px 48px;display:flex;flex-direction:column;gap:16px}
+.top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:6px 16px}
+.top h1{font-size:22px;font-weight:600}
+.stamp{color:var(--muted);font-size:14px}
+.stale{display:inline-block;margin-left:8px;padding:1px 8px;border-radius:99px;background:var(--bad);color:#fff;font-size:12px;font-weight:600}
+.hero{background:var(--card);border:1px solid var(--line);border-left:8px solid var(--aqi);border-radius:10px;padding:18px 20px;display:grid;grid-template-columns:auto 1fr;gap:6px 24px;align-items:center}
+.hero .big{font-size:72px;line-height:1;font-weight:500;color:var(--aqi)}
+.lbl{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.cat{font-size:22px;font-weight:600}
+.adv{color:var(--muted);margin-top:4px}
+.where{font-size:14px;color:var(--muted);margin-top:8px}
+@media (max-width:480px){.hero{grid-template-columns:1fr}.hero .big{font-size:60px}}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.tile,.card{background:var(--card);border:1px solid var(--line);border-radius:10px}
+.tile{padding:12px 14px}
+.tile .k{font-size:12px;color:var(--muted)}
+.tile .v{font-size:26px;font-weight:500;margin-top:2px}
+.tile .u{font-size:13px;color:var(--muted);margin-left:3px}
+.tile .s{font-size:13px;color:var(--muted);margin-top:2px}
+.card{padding:16px}
+.card h2{font-size:16px;font-weight:600;margin-bottom:10px}
+.trend{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.tr{border:1px solid var(--line);border-radius:8px;padding:10px 12px}
+.tr .k{font-size:12px;color:var(--muted)}
+.tr .v{font-size:20px;margin-top:2px}
+.up{color:var(--bad)}.down{color:var(--good)}.flat{color:var(--muted)}
+.note{font-size:13px;color:var(--muted);margin-top:8px}
+.tw{overflow-x:auto}
+table{border-collapse:collapse;width:100%;min-width:560px;font-size:14px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);white-space:nowrap}
+th{font-size:12px;color:var(--muted);font-weight:500}
+td.r,th.r{text-align:right}
+.pill{display:inline-block;padding:1px 9px;border-radius:99px;font-size:12px;font-weight:600;color:#fff}
+tr.main td{font-weight:600}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+dl{margin:0;display:grid;grid-template-columns:1fr auto;gap:6px 12px;font-size:15px}
+dt{color:var(--muted)}dd{margin:0;text-align:right}
+.foot{font-size:12px;color:var(--muted)}
+.err{padding:16px;border:1px solid var(--bad);border-radius:10px;color:var(--bad)}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top"><h1>Воздух Алматы</h1><div class="stamp" id="stamp">Загрузка...</div></header>
+<div id="app"></div>
+<footer class="foot">Данные: AirGradient Map API и указанные в нём поставщики; погода: Open-Meteo (модель). AQI по методике US EPA. Страница обновляется сама раз в 5 минут.</footer>
+</div>
+<script>
+function $(id){return document.getElementById(id)}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;"}[c]})}
+function f1(x){return Number(x).toFixed(1).replace(".",",")}
+function loc(iso,withDate){var o={timeZone:"Asia/Qyzylorda",hour:"2-digit",minute:"2-digit"};if(withDate){o.day="numeric";o.month="long"}return new Date(iso).toLocaleString("ru-RU",o)}
+function aqiColor(a){return a<=50?"#2f8f4e":a<=100?"#b89300":a<=150?"#e07b00":a<=200?"#d9382c":a<=300?"#8f3f97":"#7e0023"}
+function row(k,v){return "<dt>"+k+"</dt><dd class='num'>"+v+"</dd>"}
+function tr(label,v){var c=v>0.5?"up":(v<-0.5?"down":"flat");var ar=v>0.5?"↑ ":(v<-0.5?"↓ ":"→ ");return "<div class='tr'><div class='k'>"+label+"</div><div class='v num "+c+"'>"+ar+(v>0?"+":"")+f1(v)+"</div></div>"}
+function render(R){
+var m=R.selected_station,h=m.hourly,cur=m.current,c=R.city_almaty,col=aqiColor(h.aqi_pm);
+document.documentElement.style.setProperty("--aqi",col);
+var st=loc(R.run_utc,true);
+var age=(Date.now()-new Date(R.run_utc).getTime())/3600000;
+$("stamp").innerHTML="Обновлено: "+esc(st)+(age>2?"<span class='stale'>данным "+Math.round(age)+" ч</span>":"");
+var html="";
+html+="<section class='hero'><div><div class='lbl'>AQI (PM2.5, час)</div><div class='big num'>"+h.aqi_pm+"</div></div><div><div class='cat'>"+esc(m.category)+"</div><div class='adv'>"+esc(m.advice)+"</div><div class='where'>Станция "+esc(m.name)+", "+m.distance_m+" м. Час начался в "+loc(h.hour_utc)+".</div></div></section>";
+html+="<section class='tiles' style='margin-top:16px'>";
+html+="<div class='tile'><div class='k'>PM2.5 за час</div><div class='v num'>"+f1(h.pm25)+"<span class='u'>µg/m³</span></div><div class='s'>сейчас "+f1(cur.pm25.value)+"</div></div>";
+html+="<div class='tile'><div class='k'>PM10 за час</div><div class='v num'>"+f1(h.pm10)+"<span class='u'>µg/m³</span></div><div class='s'>сейчас "+f1(cur.pm10.value)+"</div></div>";
+html+="<div class='tile'><div class='k'>PM2.5 / PM10</div><div class='v num'>"+(h.pm25/h.pm10).toFixed(2).replace(".",",")+"</div><div class='s'>доля мелкой пыли</div></div></section>";
+html+="<section class='card' style='margin-top:16px'><h2>Изменение PM2.5 к прошлым часам</h2><div class='trend'>"+tr("1 час назад",h.delta.pm25_1h)+tr("2 часа назад",h.delta.pm25_2h)+tr("3 часа назад",h.delta.pm25_3h)+"</div><div class='note'>Средний PM2.5 за последний полный час по сравнению с 1, 2 и 3 часами раньше.</div></section>";
+html+="<section class='card' style='margin-top:16px'><h2>Станции рядом</h2><div class='tw'><table><thead><tr><th>Станция</th><th class='r'>Расстояние</th><th class='r'>PM2.5 сейчас</th><th class='r'>PM10 сейчас</th><th class='r'>PM2.5 за час</th><th class='r'>AQI</th></tr></thead><tbody>";
+R.local_stations.forEach(function(s,i){var a=s.hourly.aqi_pm;html+="<tr"+(i===0?" class='main'":"")+"><td>"+esc(s.name)+"</td><td class='r num'>"+s.distance_m+" м</td><td class='r num'>"+f1(s.current.pm25.value)+"</td><td class='r num'>"+f1(s.current.pm10.value)+"</td><td class='r num'>"+f1(s.hourly.pm25)+"</td><td class='r'><span class='pill num' style='background:"+aqiColor(a)+"'>"+a+"</span></td></tr>"});
+html+="</tbody></table></div></section>";
+html+="<div class='two' style='margin-top:16px'><section class='card'><h2>Весь город</h2><dl>"+row("Станций с данными",c.pm25.count)+row("PM2.5, медиана",f1(c.pm25.median))+row("PM2.5, максимум",f1(c.pm25.max))+row("PM10, медиана",f1(c.pm10.median))+row("Температура, медиана",f1(c.atmp.median)+" °C")+row("Влажность, медиана",Math.round(c.rhum.median)+" %")+"</dl><div class='note'>Прямоугольник вокруг города, не административная граница.</div></section>";
+html+="<section class='card'><h2>Погода</h2><dl>";
+Object.keys(R.weather).forEach(function(n){var w=R.weather[n].values;html+="<dt><strong>"+esc(n)+"</strong></dt><dd></dd>"+row("Температура",f1(w.temperature_2m)+" °C")+row("Влажность",Math.round(w.relative_humidity_2m)+" %")+row("Ветер",f1(w.wind_speed_10m)+" м/с")+row("Давление",f1(w.surface_pressure)+" мм рт. ст.")});
+html+="</dl><div class='note'>Модель Open-Meteo, не измерение.</div></section></div>";
+$("app").innerHTML=html;
+}
+function load(){
+fetch("report.json?t="+Date.now(),{cache:"no-store"}).then(function(r){if(!r.ok)throw new Error("HTTP "+r.status);return r.json()}).then(render).catch(function(e){$("app").innerHTML="<div class='err'>Не удалось загрузить отчёт: "+esc(e.message)+". Страница повторит попытку через 5 минут.</div>"});
+}
+load();
+setInterval(load,300000);
+</script>
+</body>
+</html>
