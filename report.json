@@ -1,29 +1,29 @@
 {
- "run_utc": "2026-12-09T13:21:50Z",
- "run_local": "2026-12-09T18:21:50+05:00",
+ "run_utc": "2026-12-09T13:25:08Z",
+ "run_local": "2026-12-09T18:25:08+05:00",
  "last_completed_hour_start_utc": "2026-12-09T12:00:00Z",
  "city_almaty": {
   "pm25": {
    "count": 136,
-   "median": 74.69999999999999,
-   "mean": 75.18,
+   "median": 73.69999999999999,
+   "mean": 75.47,
    "min": 0.0,
    "max": 125.2,
    "zero_count": 1,
    "oldest_measurement_utc": "2026-12-09T12:53:06Z",
-   "newest_measurement_utc": "2026-12-09T13:20:58Z",
+   "newest_measurement_utc": "2026-12-09T13:23:56Z",
    "available_valid": 136,
    "excluded_not_fresh": 0
   },
   "pm10": {
    "count": 139,
-   "median": 107.8,
-   "mean": 108.28,
+   "median": 106.3,
+   "mean": 108.7,
    "min": 0.0,
    "max": 196.72,
    "zero_count": 1,
    "oldest_measurement_utc": "2026-12-09T12:53:06Z",
-   "newest_measurement_utc": "2026-12-09T13:20:58Z",
+   "newest_measurement_utc": "2026-12-09T13:23:56Z",
    "available_valid": 139,
    "excluded_not_fresh": 0
   },
@@ -35,19 +35,19 @@
    "max": 9.9,
    "zero_count": 0,
    "oldest_measurement_utc": "2026-12-09T12:53:06Z",
-   "newest_measurement_utc": "2026-12-09T13:20:58Z",
+   "newest_measurement_utc": "2026-12-09T13:23:56Z",
    "available_valid": 139,
    "excluded_not_fresh": 0
   },
   "rhum": {
    "count": 139,
    "median": 48.0,
-   "mean": 47.65,
+   "mean": 47.68,
    "min": 23.0,
    "max": 100.0,
    "zero_count": 0,
    "oldest_measurement_utc": "2026-12-09T12:53:06Z",
-   "newest_measurement_utc": "2026-12-09T13:20:58Z",
+   "newest_measurement_utc": "2026-12-09T13:23:56Z",
    "available_valid": 139,
    "excluded_not_fresh": 0
   },
@@ -59,22 +59,22 @@
  "local_pm25_2km": {
   "count": 7,
   "median": 79.7,
-  "mean": 84.1,
-  "min": 76.1,
+  "mean": 83.04,
+  "min": 75.5,
   "max": 96.0,
   "zero_count": 0,
   "oldest_measurement_utc": "2026-12-09T12:53:06Z",
-  "newest_measurement_utc": "2026-12-09T13:18:35Z"
+  "newest_measurement_utc": "2026-12-09T13:22:04Z"
  },
  "local_pm25_nearest3": {
   "count": 3,
   "median": 84.5,
-  "mean": 86.73,
-  "min": 79.7,
+  "mean": 85.33,
+  "min": 75.5,
   "max": 96.0,
   "zero_count": 0,
   "oldest_measurement_utc": "2026-12-09T12:53:06Z",
-  "newest_measurement_utc": "2026-12-09T13:16:23Z"
+  "newest_measurement_utc": "2026-12-09T13:22:04Z"
  },
  "local_stations": [
   {
@@ -238,8 +238,8 @@
      "name": "Jambyl – Nurmaqov",
      "latitude": 43.2452,
      "longitude": 76.9075,
-     "time": "2026-12-09T13:13:04Z",
-     "value": 79.7,
+     "time": "2026-12-09T13:22:04Z",
+     "value": 75.5,
      "distance_m": 1162
     },
     "pm10": {
@@ -248,8 +248,8 @@
      "name": "Jambyl – Nurmaqov",
      "latitude": 43.2452,
      "longitude": 76.9075,
-     "time": "2026-12-09T13:13:04Z",
-     "value": 112.4,
+     "time": "2026-12-09T13:22:04Z",
+     "value": 107.6,
      "distance_m": 1162
     },
     "atmp": {
@@ -258,8 +258,8 @@
      "name": "Jambyl – Nurmaqov",
      "latitude": 43.2452,
      "longitude": 76.9075,
-     "time": "2026-12-09T13:13:04Z",
-     "value": 5.4,
+     "time": "2026-12-09T13:22:04Z",
+     "value": 5.5,
      "distance_m": 1162
     },
     "rhum": {
@@ -268,12 +268,12 @@
      "name": "Jambyl – Nurmaqov",
      "latitude": 43.2452,
      "longitude": 76.9075,
-     "time": "2026-12-09T13:13:04Z",
+     "time": "2026-12-09T13:22:04Z",
      "value": 48.0,
      "distance_m": 1162
     }
    },
-   "pm25_pm10_ratio": 0.7091,
+   "pm25_pm10_ratio": 0.7017,
    "hourly": {
     "pm25": 78.5,
     "nowcast_pm25": 79.9,
@@ -457,8 +457,8 @@
      "name": "Perzenthana (Basenov 2a)",
      "latitude": 43.2221,
      "longitude": 76.8994,
-     "time": "2026-12-09T13:12:58Z",
-     "value": 94.7,
+     "time": "2026-12-09T13:21:58Z",
+     "value": 91.5,
      "distance_m": 1640
     },
     "pm10": {
@@ -467,8 +467,8 @@
      "name": "Perzenthana (Basenov 2a)",
      "latitude": 43.2221,
      "longitude": 76.8994,
-     "time": "2026-12-09T13:12:58Z",
-     "value": 127.5,
+     "time": "2026-12-09T13:21:58Z",
+     "value": 121.1,
      "distance_m": 1640
     },
     "atmp": {
@@ -477,7 +477,7 @@
      "name": "Perzenthana (Basenov 2a)",
      "latitude": 43.2221,
      "longitude": 76.8994,
-     "time": "2026-12-09T13:12:58Z",
+     "time": "2026-12-09T13:21:58Z",
      "value": 5.5,
      "distance_m": 1640
     },
@@ -487,12 +487,12 @@
      "name": "Perzenthana (Basenov 2a)",
      "latitude": 43.2221,
      "longitude": 76.8994,
-     "time": "2026-12-09T13:12:58Z",
+     "time": "2026-12-09T13:21:58Z",
      "value": 47.0,
      "distance_m": 1640
     }
    },
-   "pm25_pm10_ratio": 0.7427,
+   "pm25_pm10_ratio": 0.7556,
    "hourly": {
     "pm25": 92.2,
     "nowcast_pm25": 88.8,
