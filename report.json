@@ -1,53 +1,53 @@
 {
- "run_utc": "2026-12-09T13:01:06Z",
- "run_local": "2026-12-09T18:01:06+05:00",
+ "run_utc": "2026-12-09T13:05:27Z",
+ "run_local": "2026-12-09T18:05:27+05:00",
  "last_completed_hour_start_utc": "2026-12-09T12:00:00Z",
  "city_almaty": {
   "pm25": {
    "count": 136,
-   "median": 73.85,
-   "mean": 75.62,
+   "median": 73.3,
+   "mean": 75.15,
    "min": 0.0,
-   "max": 129.0,
+   "max": 122.0,
    "zero_count": 1,
-   "oldest_measurement_utc": "2026-12-09T12:45:40Z",
-   "newest_measurement_utc": "2026-12-09T12:59:58Z",
+   "oldest_measurement_utc": "2026-12-09T12:46:33Z",
+   "newest_measurement_utc": "2026-12-09T13:04:53Z",
    "available_valid": 136,
    "excluded_not_fresh": 0
   },
   "pm10": {
    "count": 139,
-   "median": 107.0,
-   "mean": 108.76,
+   "median": 105.4,
+   "mean": 108.23,
    "min": 0.5,
-   "max": 183.3,
+   "max": 181.19,
    "zero_count": 0,
-   "oldest_measurement_utc": "2026-12-09T12:45:40Z",
-   "newest_measurement_utc": "2026-12-09T12:59:58Z",
+   "oldest_measurement_utc": "2026-12-09T12:46:33Z",
+   "newest_measurement_utc": "2026-12-09T13:04:53Z",
    "available_valid": 139,
    "excluded_not_fresh": 0
   },
   "atmp": {
    "count": 139,
    "median": 4.9,
-   "mean": 5.03,
+   "mean": 5.02,
    "min": -4.57,
    "max": 10.0,
    "zero_count": 0,
-   "oldest_measurement_utc": "2026-12-09T12:45:40Z",
-   "newest_measurement_utc": "2026-12-09T12:59:58Z",
+   "oldest_measurement_utc": "2026-12-09T12:46:33Z",
+   "newest_measurement_utc": "2026-12-09T13:04:53Z",
    "available_valid": 139,
    "excluded_not_fresh": 0
   },
   "rhum": {
    "count": 139,
    "median": 48.0,
-   "mean": 47.62,
+   "mean": 47.63,
    "min": 23.0,
    "max": 100.0,
    "zero_count": 0,
-   "oldest_measurement_utc": "2026-12-09T12:45:40Z",
-   "newest_measurement_utc": "2026-12-09T13:00:08Z",
+   "oldest_measurement_utc": "2026-12-09T12:46:33Z",
+   "newest_measurement_utc": "2026-12-09T13:04:53Z",
    "available_valid": 139,
    "excluded_not_fresh": 0
   },
@@ -59,12 +59,12 @@
  "local_pm25_2km": {
   "count": 7,
   "median": 87.7,
-  "mean": 88.41,
+  "mean": 89.09,
   "min": 78.2,
   "max": 103.4,
   "zero_count": 0,
   "oldest_measurement_utc": "2026-12-09T12:49:20Z",
-  "newest_measurement_utc": "2026-12-09T12:59:11Z"
+  "newest_measurement_utc": "2026-12-09T13:03:56Z"
  },
  "local_pm25_nearest3": {
   "count": 3,
@@ -457,8 +457,8 @@
      "name": "Perzenthana (Basenov 2a)",
      "latitude": 43.2221,
      "longitude": 76.8994,
-     "time": "2026-12-09T12:54:56Z",
-     "value": 93.0,
+     "time": "2026-12-09T13:03:56Z",
+     "value": 95.2,
      "distance_m": 1640
     },
     "pm10": {
@@ -467,8 +467,8 @@
      "name": "Perzenthana (Basenov 2a)",
      "latitude": 43.2221,
      "longitude": 76.8994,
-     "time": "2026-12-09T12:54:56Z",
-     "value": 126.7,
+     "time": "2026-12-09T13:03:56Z",
+     "value": 127.7,
      "distance_m": 1640
     },
     "atmp": {
@@ -477,8 +477,8 @@
      "name": "Perzenthana (Basenov 2a)",
      "latitude": 43.2221,
      "longitude": 76.8994,
-     "time": "2026-12-09T12:54:56Z",
-     "value": 5.7,
+     "time": "2026-12-09T13:03:56Z",
+     "value": 5.6,
      "distance_m": 1640
     },
     "rhum": {
@@ -487,12 +487,12 @@
      "name": "Perzenthana (Basenov 2a)",
      "latitude": 43.2221,
      "longitude": 76.8994,
-     "time": "2026-12-09T12:54:56Z",
+     "time": "2026-12-09T13:03:56Z",
      "value": 47.0,
      "distance_m": 1640
     }
    },
-   "pm25_pm10_ratio": 0.734,
+   "pm25_pm10_ratio": 0.7455,
    "hourly": {
     "pm25": 92.2,
     "nowcast_pm25": 88.8,
@@ -530,8 +530,8 @@
      "name": "Qazybek bi – Nurmaqov",
      "latitude": 43.2537,
      "longitude": 76.9064,
-     "time": "2026-12-09T12:51:34Z",
-     "value": 80.1,
+     "time": "2026-12-09T13:00:35Z",
+     "value": 82.6,
      "distance_m": 1971
     },
     "pm10": {
@@ -540,8 +540,8 @@
      "name": "Qazybek bi – Nurmaqov",
      "latitude": 43.2537,
      "longitude": 76.9064,
-     "time": "2026-12-09T12:51:34Z",
-     "value": 119.3,
+     "time": "2026-12-09T13:00:35Z",
+     "value": 122.5,
      "distance_m": 1971
     },
     "atmp": {
@@ -550,7 +550,7 @@
      "name": "Qazybek bi – Nurmaqov",
      "latitude": 43.2537,
      "longitude": 76.9064,
-     "time": "2026-12-09T12:51:34Z",
+     "time": "2026-12-09T13:00:35Z",
      "value": 5.1,
      "distance_m": 1971
     },
@@ -560,12 +560,12 @@
      "name": "Qazybek bi – Nurmaqov",
      "latitude": 43.2537,
      "longitude": 76.9064,
-     "time": "2026-12-09T12:51:34Z",
+     "time": "2026-12-09T13:00:35Z",
      "value": 47.0,
      "distance_m": 1971
     }
    },
-   "pm25_pm10_ratio": 0.6714,
+   "pm25_pm10_ratio": 0.6743,
    "hourly": {
     "pm25": 78.1,
     "nowcast_pm25": 79.5,
