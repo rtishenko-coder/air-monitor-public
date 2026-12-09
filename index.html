@@ -121,6 +121,28 @@ function med(a){a=a.slice().sort(function(x,y){return x-y});var k=a.length;retur
 function mean(a){return a.length?a.reduce(function(p,c){return p+c},0)/a.length:null}
 function corr(x,y){var n=x.length;if(n<12)return null;var mx=mean(x),my=mean(y),a=0,b=0,c=0;for(var i=0;i<n;i++){a+=(x[i]-mx)*(y[i]-my);b+=(x[i]-mx)*(x[i]-mx);c+=(y[i]-my)*(y[i]-my)}return b&&c?a/Math.sqrt(b*c):null}
 function card(t,body,note){return "<section class='card' style='margin-top:16px'><h2>"+t+"</h2>"+body+(note?"<div class='note'>"+note+"</div>":"")+"</section>"}
+// Keep in sync with airing.py in the monitoring repo.
+function airingSum(v,end,cur){var pr=[];for(var i=0;i<v.length;i++)if(v[i]!=null)pr.push([lh(end-(v.length-1-i)*3600000),v[i]]);
+if(pr.length<72)return {enough:false,values:pr.length};
+var by=[],h;for(h=0;h<24;h++)by.push([]);pr.forEach(function(p){by[p[0]].push(p[1])});
+function med(a){var s=a.slice().sort(function(x,y){return x-y}),n=s.length;return n%2?s[(n-1)/2]:(s[n/2-1]+s[n/2])/2}
+var md=by.map(function(a){return a.length>=3?med(a):null}),w=[];
+for(h=0;h<24;h++){var a=md[h],b=md[(h+1)%24];if(a!=null&&b!=null)w.push([(a+b)/2,h])}
+if(!w.length)return {enough:false,values:pr.length};
+w.sort(function(x,y){return x[0]-y[0]||x[1]-y[1]});
+function ov(x,y){var d=Math.abs(x-y)%24;return Math.min(d,24-d)<2}
+var best=[w[0]];for(i=1;i<w.length;i++)if(!ov(w[i][1],w[0][1])){best.push(w[i]);break}
+var vals=pr.map(function(p){return p[1]}).sort(function(x,y){return x-y}),third=vals[Math.floor((vals.length-1)/3)];
+var vd=cur==null?null:cur<=35.4?"clean":cur<third?"relative":"wait";
+return {enough:true,values:pr.length,best:best,worst:w[w.length-1],third:third,verdict:vd}}
+function spn(h){return String(h).padStart(2,"0")+"–"+String((h+2)%24).padStart(2,"0")}
+function airing(R,m){var H=R.history,S=H&&H.stations&&H.stations[m.station_id];if(!S||!S.pm25)return "";
+var a=airingSum(S.pm25,new Date(H.end_utc).getTime(),m.hourly&&m.hourly.pm25);
+if(!a.enough)return card("Когда проветривать","<div class='adv'>Пока мало данных: нужно хотя бы 3 дня почасовых наблюдений.</div>","");
+var V={clean:["#2f8f4e","Можно проветривать: воздух сейчас чистый."],relative:["#b89300","Сейчас один из более чистых часов — подходит для короткого проветривания (5–10 минут)."],wait:["#d9382c","Сейчас лучше подождать: это не самый чистый час для этого места."]}[a.verdict];
+var body=V?"<div class='adv' style='border-left:6px solid "+V[0]+";padding-left:10px;margin-bottom:10px'>"+V[1]+"</div>":"";
+body+="<dl>"+a.best.map(function(b,i){return row(i?"Также неплохо":"Обычно чище всего",spn(b[1])+" · ≈"+f1(b[0])+" µg/m³")}).join("")+row("Обычно грязнее всего",spn(a.worst[1])+" · ≈"+f1(a.worst[0])+" µg/m³")+"</dl>";
+return card("Когда проветривать",body,"Окна по 2 часа с самым низким и самым высоким медианным PM2.5 на станции «"+esc(m.name)+"» за "+f1(a.values/24)+" сут. (местное время). «Более чистый час» — PM2.5 сейчас ниже, чем в двух третях часов за этот период. Это сравнение с обычной картиной у дома, а не гарантия: при сильном загрязнении даже лучшие часы могут быть вредными, проветривайте коротко.")}
 function nbr(R,m){var H=R.history,S=H&&H.stations;if(!S)return "";var id=String(m.station_id),a=S[id]&&S[id].pm25;if(!a)return "";
 var oth=Object.keys(S).filter(function(k){return k!==id}),rows=[];
 for(var i=Math.max(0,a.length-PER);i<a.length;i++){if(a[i]==null)continue;var o=[];oth.forEach(function(k){var x=S[k].pm25[i];if(x!=null)o.push(x)});if(o.length>=3)rows.push([a[i],med(o)])}
@@ -187,7 +209,7 @@ html+=chart(R,m);
 html+="<section class='card' style='margin-top:16px'><h2>Станции рядом</h2><div class='tw'><table><thead><tr><th>Станция</th><th class='r'>Расстояние</th><th class='r'>PM2.5 сейчас</th><th class='r'>PM10 сейчас</th><th class='r'>PM2.5 за час</th><th class='r'>AQI</th></tr></thead><tbody>";
 R.local_stations.forEach(function(s,i){var a=s.hourly.aqi_pm;html+="<tr"+(i===0?" class='main'":"")+"><td>"+esc(s.name)+"</td><td class='r num'>"+s.distance_m+" м</td><td class='r num'>"+f1(s.current.pm25.value)+"</td><td class='r num'>"+f1(s.current.pm10.value)+"</td><td class='r num'>"+f1(s.hourly.pm25)+"</td><td class='r'><span class='pill num' style='background:"+aqiColor(a)+"'>"+a+"</span></td></tr>"});
 html+="</tbody></table></div></section>";
-html+=nbr(R,m)+prof(R,m)+wx(R,m)+mix(R,m);
+html+=airing(R,m)+nbr(R,m)+prof(R,m)+wx(R,m)+mix(R,m);
 html+="<div class='two' style='margin-top:16px'><section class='card'><h2>Весь город</h2><dl>"+row("Станций с данными",c.pm25.count)+row("PM2.5, медиана",f1(c.pm25.median))+row("PM2.5, максимум",f1(c.pm25.max))+row("PM10, медиана",f1(c.pm10.median))+row("Температура, медиана",f1(c.atmp.median)+" °C")+row("Влажность, медиана",Math.round(c.rhum.median)+" %")+"</dl><div class='note'>Прямоугольник вокруг города, не административная граница.</div></section>";
 html+="<section class='card'><h2>Погода</h2><dl>";
 Object.keys(R.weather).forEach(function(n){var w=R.weather[n].values;html+="<dt><strong>"+esc(n)+"</strong></dt><dd></dd>"+row("Температура",f1(w.temperature_2m)+" °C")+row("Влажность",Math.round(w.relative_humidity_2m)+" %")+row("Ветер",f1(w.wind_speed_10m)+" м/с")+row("Давление",f1(w.surface_pressure)+" мм рт. ст.")});
