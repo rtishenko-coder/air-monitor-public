@@ -49,6 +49,10 @@ tr.main td{font-weight:600}
 .two{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
 dl{margin:0;display:grid;grid-template-columns:1fr auto;gap:6px 12px;font-size:15px}
 dt{color:var(--muted)}dd{margin:0;text-align:right}
+.banner{border-radius:10px;padding:12px 16px;color:#fff;font-weight:600;background:var(--aqi)}
+.banner span{font-weight:400;display:block;font-size:14px;margin-top:2px}
+.chart svg{display:block;width:100%;height:auto}
+.chart text{font-family:var(--mono);font-size:11px;fill:var(--muted)}
 .foot{font-size:12px;color:var(--muted)}
 .err{padding:16px;border:1px solid var(--bad);border-radius:10px;color:var(--bad)}
 </style>
@@ -67,6 +71,23 @@ function loc(iso,withDate){var o={timeZone:"Asia/Qyzylorda",hour:"2-digit",minut
 function aqiColor(a){return a<=50?"#2f8f4e":a<=100?"#b89300":a<=150?"#e07b00":a<=200?"#d9382c":a<=300?"#8f3f97":"#7e0023"}
 function row(k,v){return "<dt>"+k+"</dt><dd class='num'>"+v+"</dd>"}
 function tr(label,v){var c=v>0.5?"up":(v<-0.5?"down":"flat");var ar=v>0.5?"↑ ":(v<-0.5?"↓ ":"→ ");return "<div class='tr'><div class='k'>"+label+"</div><div class='v num "+c+"'>"+ar+(v>0?"+":"")+f1(v)+"</div></div>"}
+function aqi25(v){var B=[[0,9,0,50],[9.1,35.4,51,100],[35.5,55.4,101,150],[55.5,125.4,151,200],[125.5,225.4,201,300],[225.5,325.4,301,500]],c=Math.floor(v*10+1e-9)/10;for(var i=0;i<B.length;i++){var b=B[i];if((c>=b[0]&&c<=b[1])||(i===5&&c>b[1]))return Math.round((b[3]-b[2])/(b[1]-b[0])*(c-b[0])+b[2])}return 0}
+function lh(ms){return Number(new Intl.DateTimeFormat("ru-RU",{timeZone:"Asia/Qyzylorda",hour:"2-digit",hour12:false}).format(new Date(ms)))%24}
+function chart(R,m){
+var H=R.history,S=H&&H.stations&&H.stations[m.station_id];
+if(!S||!S.pm25||!S.pm25.length)return "";
+var v=S.pm25,n=v.length,end=new Date(H.end_utc).getTime(),W=720,HT=230,L=34,RR=6,T=10,B=26,pw=W-L-RR,ph=HT-T-B,mx=0,mi=-1;
+v.forEach(function(x,i){if(x!=null&&x>mx){mx=x;mi=i}});
+if(mi<0)return "";
+var top=Math.max(40,Math.ceil(mx/10)*10),bw=pw/n,s="<svg viewBox='0 0 "+W+" "+HT+"' role='img' aria-label='PM2.5 по часам за последние 24 часа'>";
+v.forEach(function(x,i){var t=end-(n-1-i)*3600000,cx=L+i*bw+bw/2;
+if(x!=null){var h=Math.max(1,ph*x/top),a=aqi25(x);s+="<rect x='"+(L+i*bw+1.5).toFixed(1)+"' y='"+(T+ph-h).toFixed(1)+"' width='"+(bw-3).toFixed(1)+"' height='"+h.toFixed(1)+"' rx='2' fill='"+aqiColor(a)+"'><title>"+String(lh(t)).padStart(2,"0")+":00 — PM2.5 "+f1(x)+" µg/m³, AQI "+a+"</title></rect>"}
+else{s+="<circle cx='"+cx.toFixed(1)+"' cy='"+(T+ph-3)+"' r='2' style='fill:var(--muted)'><title>нет данных</title></circle>"}
+if(lh(t)%3===0)s+="<text x='"+cx.toFixed(1)+"' y='"+(HT-8)+"' text-anchor='middle'>"+String(lh(t)).padStart(2,"0")+"</text>"});
+[35.4,55.4,125.4].forEach(function(t){if(t<top){var y=T+ph-ph*t/top;s+="<line x1='"+L+"' x2='"+(W-RR)+"' y1='"+y.toFixed(1)+"' y2='"+y.toFixed(1)+"' style='stroke:var(--ink);stroke-opacity:.45' stroke-dasharray='4 3'/><text x='"+(L-4)+"' y='"+(y+4).toFixed(1)+"' text-anchor='end'>"+t.toString().replace(".",",")+"</text>"}});
+s+="<line x1='"+L+"' x2='"+(W-RR)+"' y1='"+(T+ph)+"' y2='"+(T+ph)+"' style='stroke:var(--muted)'/></svg>";
+var tm=end-(n-1-mi)*3600000;
+return "<section class='card chart' style='margin-top:16px'><h2>PM2.5 за последние 24 часа</h2>"+s+"<div class='note'>Столбец — средний PM2.5 за час на станции «"+esc(m.name)+"», цвет — категория AQI. Максимум "+f1(mx)+" µg/m³ в "+String(lh(tm)).padStart(2,"0")+":00. Пунктир — границы категорий AQI. Время местное, по оси часы начала.</div></section>"}
 function render(R){
 var m=R.selected_station,h=m.hourly,cur=m.current,c=R.city_almaty,col=aqiColor(h.aqi_pm);
 document.documentElement.style.setProperty("--aqi",col);
@@ -74,12 +95,14 @@ var st=loc(R.run_utc,true);
 var age=(Date.now()-new Date(R.run_utc).getTime())/3600000;
 $("stamp").innerHTML="Обновлено: "+esc(st)+(age>2?"<span class='stale'>данным "+Math.round(age)+" ч</span>":"");
 var html="";
+if(h.aqi_pm>=151)html+="<div class='banner' style='margin-bottom:16px'>Внимание: "+esc(m.category)+", AQI "+h.aqi_pm+"</div>";
 html+="<section class='hero'><div><div class='lbl'>AQI (PM2.5, час)</div><div class='big num'>"+h.aqi_pm+"</div></div><div><div class='cat'>"+esc(m.category)+"</div><div class='adv'>"+esc(m.advice)+"</div><div class='where'>Станция "+esc(m.name)+", "+m.distance_m+" м. Час начался в "+loc(h.hour_utc)+".</div></div></section>";
 html+="<section class='tiles' style='margin-top:16px'>";
 html+="<div class='tile'><div class='k'>PM2.5 за час</div><div class='v num'>"+f1(h.pm25)+"<span class='u'>µg/m³</span></div><div class='s'>сейчас "+f1(cur.pm25.value)+"</div></div>";
 html+="<div class='tile'><div class='k'>PM10 за час</div><div class='v num'>"+f1(h.pm10)+"<span class='u'>µg/m³</span></div><div class='s'>сейчас "+f1(cur.pm10.value)+"</div></div>";
 html+="<div class='tile'><div class='k'>PM2.5 / PM10</div><div class='v num'>"+(h.pm25/h.pm10).toFixed(2).replace(".",",")+"</div><div class='s'>доля мелкой пыли</div></div></section>";
 html+="<section class='card' style='margin-top:16px'><h2>Изменение PM2.5 к прошлым часам</h2><div class='trend'>"+tr("1 час назад",h.delta.pm25_1h)+tr("2 часа назад",h.delta.pm25_2h)+tr("3 часа назад",h.delta.pm25_3h)+"</div><div class='note'>Средний PM2.5 за последний полный час по сравнению с 1, 2 и 3 часами раньше.</div></section>";
+html+=chart(R,m);
 html+="<section class='card' style='margin-top:16px'><h2>Станции рядом</h2><div class='tw'><table><thead><tr><th>Станция</th><th class='r'>Расстояние</th><th class='r'>PM2.5 сейчас</th><th class='r'>PM10 сейчас</th><th class='r'>PM2.5 за час</th><th class='r'>AQI</th></tr></thead><tbody>";
 R.local_stations.forEach(function(s,i){var a=s.hourly.aqi_pm;html+="<tr"+(i===0?" class='main'":"")+"><td>"+esc(s.name)+"</td><td class='r num'>"+s.distance_m+" м</td><td class='r num'>"+f1(s.current.pm25.value)+"</td><td class='r num'>"+f1(s.current.pm10.value)+"</td><td class='r num'>"+f1(s.hourly.pm25)+"</td><td class='r'><span class='pill num' style='background:"+aqiColor(a)+"'>"+a+"</span></td></tr>"});
 html+="</tbody></table></div></section>";
