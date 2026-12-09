@@ -146,6 +146,27 @@ var B=[["штиль, меньше 1 м/с",function(x){return x<1}],["слабы
 body+="<div class='tw' style='margin-top:10px'><table style='min-width:0'><thead><tr><th>Ветер</th><th class='r'>Часов</th><th class='r'>Средний PM2.5</th></tr></thead><tbody>"+bins.map(function(b){return "<tr><td>"+b[0]+"</td><td class='r num'>"+b[1]+"</td><td class='r num'>"+(b[2]==null?"—":f1(b[2]))+"</td></tr>"}).join("")+"</tbody></table></div>";
 var s=bins[0],w=bins[2],sent="";if(s[1]>=6&&w[1]>=6&&w[2]>0)sent="При штиле PM2.5 в среднем "+f1(s[2])+", при ветре от 2,5 м/с — "+f1(w[2])+" ("+(s[2]>=w[2]?"в "+f1(s[2]/w[2])+" раза выше при штиле":"ветер здесь не снижает PM2.5")+"). ";
 return card("PM2.5 и погода",body,sent+"Почасовая модель Open-Meteo для района, "+ix.length+" ч совпадающих данных. Корреляция показывает связь, а не причину; на малом числе часов выводы ненадёжны. Давление модельное, на высоте узла сетки.")}
+function bins(ix,arr,v,defs){return defs.map(function(d){var a=ix.filter(function(i){return d[1](arr[i])}).map(function(i){return v[i]});return [d[0],a.length,mean(a)]})}
+function btbl(head,b){return "<div class='tw' style='margin-top:10px'><table style='min-width:0'><thead><tr><th>"+head+"</th><th class='r'>Часов</th><th class='r'>Средний PM2.5</th></tr></thead><tbody>"+b.map(function(x){return "<tr><td>"+x[0]+"</td><td class='r num'>"+x[1]+"</td><td class='r num'>"+(x[2]==null?"—":f1(x[2]))+"</td></tr>"}).join("")+"</tbody></table></div>"}
+function mix(R,m){
+var M=R.mixing,H=R.history,X=H&&H.mixing,S=H&&H.stations&&H.stations[m.station_id],th=(X&&X.thresholds)||(M&&M.thresholds)||{blh_m:[300,800],dt850_c:[-2,0]},body="",sent="",any=false;
+var BC={very_low:"очень низкий",low:"низкий",higher:"более высокий"},IC={inversion:"есть инверсия",weak:"слабая или изотермия",none:"нет"};
+if(M&&(M.blh_m!=null||M.dt850_c!=null)){any=true;body+="<dl>";
+if(M.blh_m!=null)body+=row("Высота слоя перемешивания",M.blh_m+" м ("+(BC[M.blh_class]||"—")+")");
+if(M.dt850_c!=null)body+=row("Температура на 850 гПа минус у земли",(M.dt850_c>0?"+":"")+f1(M.dt850_c)+" °C ("+(IC[M.inversion]||"—")+")");
+body+="</dl>"}
+if(X&&S){var v=S.pm25;
+if(X.blh){var ib=[];for(var i=0;i<v.length;i++)if(v[i]!=null&&X.blh[i]!=null)ib.push(i);
+if(ib.length>=24){any=true;var r=corr(ib.map(function(i){return X.blh[i]}),ib.map(function(i){return v[i]})),a=r==null?0:Math.abs(r);
+if(r!=null)body+="<dl style='margin-top:10px'>"+row("Высота слоя: связь с PM2.5",(r>0?"+":"")+f1(r)+" ("+(a<0.2?"слабая":a<0.5?"умеренная":"выраженная")+(a>=0.2?(r>0?", выше → грязнее":", выше → чище"):"")+")")+"</dl>";
+var b1=bins(ib,X.blh,v,[["ниже "+th.blh_m[0]+" м",function(x){return x<th.blh_m[0]}],[th.blh_m[0]+"–"+th.blh_m[1]+" м",function(x){return x>=th.blh_m[0]&&x<th.blh_m[1]}],["от "+th.blh_m[1]+" м",function(x){return x>=th.blh_m[1]}]]);
+body+=btbl("Высота слоя",b1)}}
+if(X.dt850){var id=[];for(var j=0;j<v.length;j++)if(v[j]!=null&&X.dt850[j]!=null)id.push(j);
+if(id.length>=24){any=true;var b2=bins(id,X.dt850,v,[["инверсия (от "+f1(th.dt850_c[1])+" °C)",function(x){return x>=th.dt850_c[1]}],["слабая, изотермия",function(x){return x>=th.dt850_c[0]&&x<th.dt850_c[1]}],["нет",function(x){return x<th.dt850_c[0]}]]);
+body+=btbl("Инверсия",b2);
+if(b2[0][1]>=6&&b2[2][1]>=6&&b2[2][2]>0)sent="При инверсии PM2.5 в среднем "+f1(b2[0][2])+", без неё — "+f1(b2[2][2])+" ("+(b2[0][2]>=b2[2][2]?"в "+f1(b2[0][2]/b2[2][2])+" раза выше при инверсии":"здесь инверсия PM2.5 не повышает")+"). "}}}
+if(!any)return "";
+return card("PM2.5 и перемешивание воздуха",body,sent+"Индикаторы модели Open-Meteo для района, не измерение. Инверсия оценена по разности температур на высоте около 1,5 км над уровнем моря и у земли, пороги ориентировочные и будут уточняться по накопленным данным. Связь не доказывает причину; на малом числе часов выводы ненадёжны.")}
 var RUN=null;
 function stampTick(){if(!RUN)return;var min=Math.max(0,Math.floor((Date.now()-new Date(RUN).getTime())/60000)),t=min<1?"только что":min<60?min+" мин назад":Math.floor(min/60)+" ч "+(min%60)+" мин назад",e=$("stamp");e.innerHTML="Обновлено: "+t+(min>120?"<span class='stale'>данные устарели</span>":"");e.title=loc(RUN,true)}
 setInterval(stampTick,30000);
@@ -166,7 +187,7 @@ html+=chart(R,m);
 html+="<section class='card' style='margin-top:16px'><h2>Станции рядом</h2><div class='tw'><table><thead><tr><th>Станция</th><th class='r'>Расстояние</th><th class='r'>PM2.5 сейчас</th><th class='r'>PM10 сейчас</th><th class='r'>PM2.5 за час</th><th class='r'>AQI</th></tr></thead><tbody>";
 R.local_stations.forEach(function(s,i){var a=s.hourly.aqi_pm;html+="<tr"+(i===0?" class='main'":"")+"><td>"+esc(s.name)+"</td><td class='r num'>"+s.distance_m+" м</td><td class='r num'>"+f1(s.current.pm25.value)+"</td><td class='r num'>"+f1(s.current.pm10.value)+"</td><td class='r num'>"+f1(s.hourly.pm25)+"</td><td class='r'><span class='pill num' style='background:"+aqiColor(a)+"'>"+a+"</span></td></tr>"});
 html+="</tbody></table></div></section>";
-html+=nbr(R,m)+prof(R,m)+wx(R,m);
+html+=nbr(R,m)+prof(R,m)+wx(R,m)+mix(R,m);
 html+="<div class='two' style='margin-top:16px'><section class='card'><h2>Весь город</h2><dl>"+row("Станций с данными",c.pm25.count)+row("PM2.5, медиана",f1(c.pm25.median))+row("PM2.5, максимум",f1(c.pm25.max))+row("PM10, медиана",f1(c.pm10.median))+row("Температура, медиана",f1(c.atmp.median)+" °C")+row("Влажность, медиана",Math.round(c.rhum.median)+" %")+"</dl><div class='note'>Прямоугольник вокруг города, не административная граница.</div></section>";
 html+="<section class='card'><h2>Погода</h2><dl>";
 Object.keys(R.weather).forEach(function(n){var w=R.weather[n].values;html+="<dt><strong>"+esc(n)+"</strong></dt><dd></dd>"+row("Температура",f1(w.temperature_2m)+" °C")+row("Влажность",Math.round(w.relative_humidity_2m)+" %")+row("Ветер",f1(w.wind_speed_10m)+" м/с")+row("Давление",f1(w.surface_pressure)+" мм рт. ст.")});
