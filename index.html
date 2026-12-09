@@ -121,6 +121,15 @@ function med(a){a=a.slice().sort(function(x,y){return x-y});var k=a.length;retur
 function mean(a){return a.length?a.reduce(function(p,c){return p+c},0)/a.length:null}
 function corr(x,y){var n=x.length;if(n<12)return null;var mx=mean(x),my=mean(y),a=0,b=0,c=0;for(var i=0;i<n;i++){a+=(x[i]-mx)*(y[i]-my);b+=(x[i]-mx)*(x[i]-mx);c+=(y[i]-my)*(y[i]-my)}return b&&c?a/Math.sqrt(b*c):null}
 function card(t,body,note){return "<section class='card' style='margin-top:16px'><h2>"+t+"</h2>"+body+(note?"<div class='note'>"+note+"</div>":"")+"</section>"}
+function outlook(R){var F=R.forecast;if(!F||!F.hours||!F.marks)return "";
+var TR={better:["↓","лучше","down"],same:["→","примерно так же","flat"],worse:["↑","хуже","up"]},MC={good:["#2f8f4e","хорошо рассеивается"],neutral:["#9aa0a6","средне"],bad:["#d9382c","застаивается"]};
+function hh(h){return String(h).padStart(2,"0")+":00"}
+var body="";
+if(F.enough_profile){body+="<div class='trend'>"+F.marks.map(function(m){var t=TR[m.trend]||["","—","flat"];return "<div class='tr'><div class='k'>через "+m.in_hours+" ч ("+hh(m.local_hour)+")</div><div class='v num "+t[2]+"'>"+t[0]+" "+(m.expected==null?"—":f1(m.expected))+"</div><div class='s'>"+t[1]+"</div></div>"}).join("")+"</div>"}
+else body+="<div class='adv'>Для ожидаемых значений пока мало данных: нужен профиль хотя бы за 3 дня.</div>";
+var any=F.hours.some(function(h){return h.meteo});
+if(any){body+="<div style='margin-top:12px'><div class='k' style='margin-bottom:4px'>Условия для рассеивания, по часам</div><div style='display:grid;grid-template-columns:repeat(12,1fr);gap:2px'>"+F.hours.map(function(h){var c=MC[h.meteo]||["#e0e0e0","нет данных"];return "<div title='"+hh(h.local_hour)+": "+c[1]+(h.wind!=null?", ветер "+f1(h.wind)+" м/с":"")+(h.blh!=null?", слой "+h.blh+" м":"")+(h.dt850!=null?", ΔT "+f1(h.dt850)+" °C":"")+"' style='background:"+c[0]+";height:22px;border-radius:3px'></div>"}).join("")+"</div><div style='display:grid;grid-template-columns:repeat(12,1fr);gap:2px;font-size:11px;color:var(--muted);text-align:center'>"+F.hours.map(function(h){return "<div>"+String(h.local_hour).padStart(2,"0")+"</div>"}).join("")+"</div></div>"}
+return card("Ориентир на 12 часов",body,"Это не обученная модель. Ожидаемый PM2.5 — обычный суточный ход на станции, умноженный на то, насколько сегодня грязнее или чище обычного"+(F.ratio!=null?" (сейчас ×"+f1(F.ratio)+")":"")+". Полоса — прогноз Open-Meteo: зелёный — сильный ветер или высокий слой перемешивания, красный — штиль при низком слое или инверсии. Если полоса и стрелки расходятся, верьте погоде больше: профиль пока построен по нескольким дням.")}
 // Keep in sync with airing.py in the monitoring repo.
 function airingSum(v,end,cur){var pr=[];for(var i=0;i<v.length;i++)if(v[i]!=null)pr.push([lh(end-(v.length-1-i)*3600000),v[i]]);
 if(pr.length<72)return {enough:false,values:pr.length};
@@ -209,7 +218,7 @@ html+=chart(R,m);
 html+="<section class='card' style='margin-top:16px'><h2>Станции рядом</h2><div class='tw'><table><thead><tr><th>Станция</th><th class='r'>Расстояние</th><th class='r'>PM2.5 сейчас</th><th class='r'>PM10 сейчас</th><th class='r'>PM2.5 за час</th><th class='r'>AQI</th></tr></thead><tbody>";
 R.local_stations.forEach(function(s,i){var a=s.hourly.aqi_pm;html+="<tr"+(i===0?" class='main'":"")+"><td>"+esc(s.name)+"</td><td class='r num'>"+s.distance_m+" м</td><td class='r num'>"+f1(s.current.pm25.value)+"</td><td class='r num'>"+f1(s.current.pm10.value)+"</td><td class='r num'>"+f1(s.hourly.pm25)+"</td><td class='r'><span class='pill num' style='background:"+aqiColor(a)+"'>"+a+"</span></td></tr>"});
 html+="</tbody></table></div></section>";
-html+=airing(R,m)+nbr(R,m)+prof(R,m)+wx(R,m)+mix(R,m);
+html+=airing(R,m)+outlook(R)+nbr(R,m)+prof(R,m)+wx(R,m)+mix(R,m);
 html+="<div class='two' style='margin-top:16px'><section class='card'><h2>Весь город</h2><dl>"+row("Станций с данными",c.pm25.count)+row("PM2.5, медиана",f1(c.pm25.median))+row("PM2.5, максимум",f1(c.pm25.max))+row("PM10, медиана",f1(c.pm10.median))+row("Температура, медиана",f1(c.atmp.median)+" °C")+row("Влажность, медиана",Math.round(c.rhum.median)+" %")+"</dl><div class='note'>Прямоугольник вокруг города, не административная граница.</div></section>";
 html+="<section class='card'><h2>Погода</h2><dl>";
 Object.keys(R.weather).forEach(function(n){var w=R.weather[n].values;html+="<dt><strong>"+esc(n)+"</strong></dt><dd></dd>"+row("Температура",f1(w.temperature_2m)+" °C")+row("Влажность",Math.round(w.relative_humidity_2m)+" %")+row("Ветер",f1(w.wind_speed_10m)+" м/с")+row("Давление",f1(w.surface_pressure)+" мм рт. ст.")});
