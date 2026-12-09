@@ -1,0 +1,700 @@
+{
+ "run_utc": "2026-12-09T04:05:29Z",
+ "run_local": "2026-12-09T09:05:29+05:00",
+ "last_completed_hour_start_utc": "2026-12-09T03:00:00Z",
+ "city_almaty": {
+  "pm25": {
+   "count": 139,
+   "median": 55.2,
+   "mean": 53.14,
+   "min": 0.0,
+   "max": 85.1,
+   "zero_count": 2,
+   "oldest_measurement_utc": "2026-12-09T03:48:53Z",
+   "newest_measurement_utc": "2026-12-09T04:04:52Z",
+   "available_valid": 139,
+   "excluded_not_fresh": 0
+  },
+  "pm10": {
+   "count": 139,
+   "median": 84.6,
+   "mean": 81.93,
+   "min": 0.0,
+   "max": 163.05,
+   "zero_count": 1,
+   "oldest_measurement_utc": "2026-12-09T03:48:53Z",
+   "newest_measurement_utc": "2026-12-09T04:04:52Z",
+   "available_valid": 139,
+   "excluded_not_fresh": 0
+  },
+  "atmp": {
+   "count": 139,
+   "median": 4.1,
+   "mean": 4.17,
+   "min": -5.6,
+   "max": 7.7,
+   "zero_count": 0,
+   "oldest_measurement_utc": "2026-12-09T03:48:53Z",
+   "newest_measurement_utc": "2026-12-09T04:04:52Z",
+   "available_valid": 139,
+   "excluded_not_fresh": 0
+  },
+  "rhum": {
+   "count": 139,
+   "median": 47.0,
+   "mean": 47.47,
+   "min": 24.0,
+   "max": 100.0,
+   "zero_count": 0,
+   "oldest_measurement_utc": "2026-12-09T03:48:53Z",
+   "newest_measurement_utc": "2026-12-09T04:04:52Z",
+   "available_valid": 139,
+   "excluded_not_fresh": 0
+  },
+  "scope": "Approximate Almaty bounding box; not administrative polygon",
+  "sources": {
+   "AirGradient": 136,
+   "SensorCommunity": 3
+  }
+ },
+ "local_pm25_2km": {
+  "count": 7,
+  "median": 59.2,
+  "mean": 60.9,
+  "min": 57.4,
+  "max": 70.4,
+  "zero_count": 0,
+  "oldest_measurement_utc": "2026-12-09T03:48:53Z",
+  "newest_measurement_utc": "2026-12-09T04:03:52Z"
+ },
+ "local_pm25_nearest3": {
+  "count": 3,
+  "median": 61.4,
+  "mean": 63.5,
+  "min": 58.7,
+  "max": 70.4,
+  "zero_count": 0,
+  "oldest_measurement_utc": "2026-12-09T03:58:21Z",
+  "newest_measurement_utc": "2026-12-09T04:03:01Z"
+ },
+ "local_stations": [
+  {
+   "station_id": 19811366,
+   "source": "AirGradient",
+   "name": "Zharokov - Mynbayev st.",
+   "distance_m": 80,
+   "current": {
+    "pm25": {
+     "source": "AirGradient",
+     "station_id": 19811366,
+     "name": "Zharokov - Mynbayev st.",
+     "latitude": 43.2374,
+     "longitude": 76.8995,
+     "time": "2026-12-09T04:02:02Z",
+     "value": 70.4,
+     "distance_m": 80
+    },
+    "pm10": {
+     "source": "AirGradient",
+     "station_id": 19811366,
+     "name": "Zharokov - Mynbayev st.",
+     "latitude": 43.2374,
+     "longitude": 76.8995,
+     "time": "2026-12-09T04:02:02Z",
+     "value": 101.2,
+     "distance_m": 80
+    },
+    "atmp": {
+     "source": "AirGradient",
+     "station_id": 19811366,
+     "name": "Zharokov - Mynbayev st.",
+     "latitude": 43.2374,
+     "longitude": 76.8995,
+     "time": "2026-12-09T04:02:02Z",
+     "value": 3.2,
+     "distance_m": 80
+    },
+    "rhum": {
+     "source": "AirGradient",
+     "station_id": 19811366,
+     "name": "Zharokov - Mynbayev st.",
+     "latitude": 43.2374,
+     "longitude": 76.8995,
+     "time": "2026-12-09T04:02:02Z",
+     "value": 52.0,
+     "distance_m": 80
+    }
+   },
+   "pm25_pm10_ratio": 0.6957,
+   "hourly": {
+    "pm25": 66.9,
+    "nowcast_pm25": 65.5,
+    "aqi_pm25": 158,
+    "pm10": 97.83,
+    "nowcast_pm10": 98.0,
+    "aqi_pm10": 72,
+    "aqi_pm": 158,
+    "aqi_components": [
+     "pm25",
+     "pm10"
+    ],
+    "dominant": "pm25",
+    "hour_utc": "2026-12-09T03:00:00Z",
+    "delta": {
+     "pm25_1h": 7.0,
+     "aqi_pm_1h": 0,
+     "pm25_2h": 4.3,
+     "aqi_pm_2h": -1,
+     "pm25_3h": 2.8,
+     "aqi_pm_3h": -3
+    },
+    "status": "stable"
+   },
+   "role": "primary",
+   "category": "Вредно",
+   "advice": "Всем сократить длительную интенсивную активность; чувствительным группам избегать её."
+  },
+  {
+   "station_id": 19811095,
+   "source": "AirGradient",
+   "name": "№12 Qalalyq emhana",
+   "distance_m": 1016,
+   "current": {
+    "pm25": {
+     "source": "AirGradient",
+     "station_id": 19811095,
+     "name": "№12 Qalalyq emhana",
+     "latitude": 43.2355,
+     "longitude": 76.9113,
+     "time": "2026-12-09T03:58:21Z",
+     "value": 61.4,
+     "distance_m": 1016
+    },
+    "pm10": {
+     "source": "AirGradient",
+     "station_id": 19811095,
+     "name": "№12 Qalalyq emhana",
+     "latitude": 43.2355,
+     "longitude": 76.9113,
+     "time": "2026-12-09T03:58:21Z",
+     "value": 92.0,
+     "distance_m": 1016
+    },
+    "atmp": {
+     "source": "AirGradient",
+     "station_id": 19811095,
+     "name": "№12 Qalalyq emhana",
+     "latitude": 43.2355,
+     "longitude": 76.9113,
+     "time": "2026-12-09T03:58:21Z",
+     "value": 4.5,
+     "distance_m": 1016
+    },
+    "rhum": {
+     "source": "AirGradient",
+     "station_id": 19811095,
+     "name": "№12 Qalalyq emhana",
+     "latitude": 43.2355,
+     "longitude": 76.9113,
+     "time": "2026-12-09T03:58:21Z",
+     "value": 47.0,
+     "distance_m": 1016
+    }
+   },
+   "pm25_pm10_ratio": 0.6674,
+   "hourly": {
+    "pm25": 58.2,
+    "nowcast_pm25": 58.0,
+    "aqi_pm25": 153,
+    "pm10": 89.0,
+    "nowcast_pm10": 88.0,
+    "aqi_pm10": 67,
+    "aqi_pm": 153,
+    "aqi_components": [
+     "pm25",
+     "pm10"
+    ],
+    "dominant": "pm25",
+    "hour_utc": "2026-12-09T03:00:00Z",
+    "delta": {
+     "pm25_1h": 3.0,
+     "aqi_pm_1h": 0,
+     "pm25_2h": 1.2,
+     "aqi_pm_2h": -1,
+     "pm25_3h": 1.2,
+     "aqi_pm_3h": -1
+    },
+    "status": "stable"
+   }
+  },
+  {
+   "station_id": 19797638,
+   "source": "AirGradient",
+   "name": "Jambyl – Nurmaqov",
+   "distance_m": 1162,
+   "current": {
+    "pm25": {
+     "source": "AirGradient",
+     "station_id": 19797638,
+     "name": "Jambyl – Nurmaqov",
+     "latitude": 43.2452,
+     "longitude": 76.9075,
+     "time": "2026-12-09T04:03:01Z",
+     "value": 58.7,
+     "distance_m": 1162
+    },
+    "pm10": {
+     "source": "AirGradient",
+     "station_id": 19797638,
+     "name": "Jambyl – Nurmaqov",
+     "latitude": 43.2452,
+     "longitude": 76.9075,
+     "time": "2026-12-09T04:03:01Z",
+     "value": 88.6,
+     "distance_m": 1162
+    },
+    "atmp": {
+     "source": "AirGradient",
+     "station_id": 19797638,
+     "name": "Jambyl – Nurmaqov",
+     "latitude": 43.2452,
+     "longitude": 76.9075,
+     "time": "2026-12-09T04:03:01Z",
+     "value": 4.5,
+     "distance_m": 1162
+    },
+    "rhum": {
+     "source": "AirGradient",
+     "station_id": 19797638,
+     "name": "Jambyl – Nurmaqov",
+     "latitude": 43.2452,
+     "longitude": 76.9075,
+     "time": "2026-12-09T04:03:01Z",
+     "value": 48.0,
+     "distance_m": 1162
+    }
+   },
+   "pm25_pm10_ratio": 0.6625,
+   "hourly": {
+    "pm25": 56.0,
+    "nowcast_pm25": 55.5,
+    "aqi_pm25": 151,
+    "pm10": 85.97,
+    "nowcast_pm10": 85.0,
+    "aqi_pm10": 66,
+    "aqi_pm": 151,
+    "aqi_components": [
+     "pm25",
+     "pm10"
+    ],
+    "dominant": "pm25",
+    "hour_utc": "2026-12-09T03:00:00Z",
+    "delta": {
+     "pm25_1h": 3.1,
+     "aqi_pm_1h": 1,
+     "pm25_2h": 2.0,
+     "aqi_pm_2h": -1,
+     "pm25_3h": 0.5,
+     "aqi_pm_3h": -2
+    },
+    "status": "stable"
+   }
+  },
+  {
+   "station_id": 36908518,
+   "source": "AirGradient",
+   "name": "Turğyt Özal – Yesenzhanov",
+   "distance_m": 1400,
+   "current": {
+    "pm25": {
+     "source": "AirGradient",
+     "station_id": 36908518,
+     "name": "Turğyt Özal – Yesenzhanov",
+     "latitude": 43.2406,
+     "longitude": 76.8824,
+     "time": "2026-12-09T03:48:53Z",
+     "value": 61.0,
+     "distance_m": 1400
+    },
+    "pm10": {
+     "source": "AirGradient",
+     "station_id": 36908518,
+     "name": "Turğyt Özal – Yesenzhanov",
+     "latitude": 43.2406,
+     "longitude": 76.8824,
+     "time": "2026-12-09T03:48:53Z",
+     "value": 95.3,
+     "distance_m": 1400
+    },
+    "atmp": {
+     "source": "AirGradient",
+     "station_id": 36908518,
+     "name": "Turğyt Özal – Yesenzhanov",
+     "latitude": 43.2406,
+     "longitude": 76.8824,
+     "time": "2026-12-09T03:48:53Z",
+     "value": 3.5,
+     "distance_m": 1400
+    },
+    "rhum": {
+     "source": "AirGradient",
+     "station_id": 36908518,
+     "name": "Turğyt Özal – Yesenzhanov",
+     "latitude": 43.2406,
+     "longitude": 76.8824,
+     "time": "2026-12-09T03:48:53Z",
+     "value": 48.0,
+     "distance_m": 1400
+    }
+   },
+   "pm25_pm10_ratio": 0.6401,
+   "hourly": {
+    "pm25": 58.2,
+    "nowcast_pm25": 58.1,
+    "aqi_pm25": 153,
+    "pm10": 91.12,
+    "nowcast_pm10": 91.0,
+    "aqi_pm10": 69,
+    "aqi_pm": 153,
+    "aqi_components": [
+     "pm25",
+     "pm10"
+    ],
+    "dominant": "pm25",
+    "hour_utc": "2026-12-09T03:00:00Z",
+    "delta": {
+     "pm25_1h": 1.7,
+     "aqi_pm_1h": 0,
+     "pm25_2h": 2.5,
+     "aqi_pm_2h": -1,
+     "pm25_3h": 0.5,
+     "aqi_pm_3h": -3
+    },
+    "status": "stable"
+   }
+  },
+  {
+   "station_id": 26836515,
+   "source": "AirGradient",
+   "name": "Bögenbai Batyr – Vereŝagin",
+   "distance_m": 1633,
+   "current": {
+    "pm25": {
+     "source": "AirGradient",
+     "station_id": 26836515,
+     "name": "Bögenbai Batyr – Vereŝagin",
+     "latitude": 43.2487,
+     "longitude": 76.887,
+     "time": "2026-12-09T03:58:36Z",
+     "value": 57.4,
+     "distance_m": 1633
+    },
+    "pm10": {
+     "source": "AirGradient",
+     "station_id": 26836515,
+     "name": "Bögenbai Batyr – Vereŝagin",
+     "latitude": 43.2487,
+     "longitude": 76.887,
+     "time": "2026-12-09T03:58:36Z",
+     "value": 88.2,
+     "distance_m": 1633
+    },
+    "atmp": {
+     "source": "AirGradient",
+     "station_id": 26836515,
+     "name": "Bögenbai Batyr – Vereŝagin",
+     "latitude": 43.2487,
+     "longitude": 76.887,
+     "time": "2026-12-09T03:58:36Z",
+     "value": 5.4,
+     "distance_m": 1633
+    },
+    "rhum": {
+     "source": "AirGradient",
+     "station_id": 26836515,
+     "name": "Bögenbai Batyr – Vereŝagin",
+     "latitude": 43.2487,
+     "longitude": 76.887,
+     "time": "2026-12-09T03:58:36Z",
+     "value": 45.0,
+     "distance_m": 1633
+    }
+   },
+   "pm25_pm10_ratio": 0.6508,
+   "hourly": {
+    "pm25": 56.7,
+    "nowcast_pm25": 55.6,
+    "aqi_pm25": 151,
+    "pm10": 86.27,
+    "nowcast_pm10": 83.0,
+    "aqi_pm10": 65,
+    "aqi_pm": 151,
+    "aqi_components": [
+     "pm25",
+     "pm10"
+    ],
+    "dominant": "pm25",
+    "hour_utc": "2026-12-09T03:00:00Z",
+    "delta": {
+     "pm25_1h": 4.5,
+     "aqi_pm_1h": 3,
+     "pm25_2h": 2.3,
+     "aqi_pm_2h": -1,
+     "pm25_3h": 0.3,
+     "aqi_pm_3h": -3
+    },
+    "status": "stable"
+   }
+  },
+  {
+   "station_id": 19824586,
+   "source": "AirGradient",
+   "name": "Perzenthana (Basenov 2a)",
+   "distance_m": 1640,
+   "current": {
+    "pm25": {
+     "source": "AirGradient",
+     "station_id": 19824586,
+     "name": "Perzenthana (Basenov 2a)",
+     "latitude": 43.2221,
+     "longitude": 76.8994,
+     "time": "2026-12-09T04:03:52Z",
+     "value": 59.2,
+     "distance_m": 1640
+    },
+    "pm10": {
+     "source": "AirGradient",
+     "station_id": 19824586,
+     "name": "Perzenthana (Basenov 2a)",
+     "latitude": 43.2221,
+     "longitude": 76.8994,
+     "time": "2026-12-09T04:03:52Z",
+     "value": 94.3,
+     "distance_m": 1640
+    },
+    "atmp": {
+     "source": "AirGradient",
+     "station_id": 19824586,
+     "name": "Perzenthana (Basenov 2a)",
+     "latitude": 43.2221,
+     "longitude": 76.8994,
+     "time": "2026-12-09T04:03:52Z",
+     "value": 4.5,
+     "distance_m": 1640
+    },
+    "rhum": {
+     "source": "AirGradient",
+     "station_id": 19824586,
+     "name": "Perzenthana (Basenov 2a)",
+     "latitude": 43.2221,
+     "longitude": 76.8994,
+     "time": "2026-12-09T04:03:52Z",
+     "value": 47.0,
+     "distance_m": 1640
+    }
+   },
+   "pm25_pm10_ratio": 0.6278,
+   "hourly": {
+    "pm25": 57.7,
+    "nowcast_pm25": 58.0,
+    "aqi_pm25": 153,
+    "pm10": 89.21,
+    "nowcast_pm10": 90.0,
+    "aqi_pm10": 68,
+    "aqi_pm": 153,
+    "aqi_components": [
+     "pm25",
+     "pm10"
+    ],
+    "dominant": "pm25",
+    "hour_utc": "2026-12-09T03:00:00Z",
+    "delta": {
+     "pm25_1h": 1.4,
+     "aqi_pm_1h": 0,
+     "pm25_2h": 0.9,
+     "aqi_pm_2h": 0,
+     "pm25_3h": 1.0,
+     "aqi_pm_3h": 0
+    },
+    "status": "stable"
+   }
+  },
+  {
+   "station_id": 19797640,
+   "source": "AirGradient",
+   "name": "Qazybek bi – Nurmaqov",
+   "distance_m": 1971,
+   "current": {
+    "pm25": {
+     "source": "AirGradient",
+     "station_id": 19797640,
+     "name": "Qazybek bi – Nurmaqov",
+     "latitude": 43.2537,
+     "longitude": 76.9064,
+     "time": "2026-12-09T03:59:15Z",
+     "value": 58.2,
+     "distance_m": 1971
+    },
+    "pm10": {
+     "source": "AirGradient",
+     "station_id": 19797640,
+     "name": "Qazybek bi – Nurmaqov",
+     "latitude": 43.2537,
+     "longitude": 76.9064,
+     "time": "2026-12-09T03:59:15Z",
+     "value": 94.8,
+     "distance_m": 1971
+    },
+    "atmp": {
+     "source": "AirGradient",
+     "station_id": 19797640,
+     "name": "Qazybek bi – Nurmaqov",
+     "latitude": 43.2537,
+     "longitude": 76.9064,
+     "time": "2026-12-09T03:59:15Z",
+     "value": 4.2,
+     "distance_m": 1971
+    },
+    "rhum": {
+     "source": "AirGradient",
+     "station_id": 19797640,
+     "name": "Qazybek bi – Nurmaqov",
+     "latitude": 43.2537,
+     "longitude": 76.9064,
+     "time": "2026-12-09T03:59:15Z",
+     "value": 47.0,
+     "distance_m": 1971
+    }
+   },
+   "pm25_pm10_ratio": 0.6139,
+   "hourly": {
+    "pm25": 58.6,
+    "nowcast_pm25": 58.8,
+    "aqi_pm25": 153,
+    "pm10": 93.46,
+    "nowcast_pm10": 94.0,
+    "aqi_pm10": 70,
+    "aqi_pm": 153,
+    "aqi_components": [
+     "pm25",
+     "pm10"
+    ],
+    "dominant": "pm25",
+    "hour_utc": "2026-12-09T03:00:00Z",
+    "delta": {
+     "pm25_1h": 3.0,
+     "aqi_pm_1h": 0,
+     "pm25_2h": 1.7,
+     "aqi_pm_2h": -2,
+     "pm25_3h": 0.6,
+     "aqi_pm_3h": -3
+    },
+    "status": "stable"
+   }
+  }
+ ],
+ "selected_station": {
+  "station_id": 19811366,
+  "source": "AirGradient",
+  "name": "Zharokov - Mynbayev st.",
+  "distance_m": 80,
+  "current": {
+   "pm25": {
+    "source": "AirGradient",
+    "station_id": 19811366,
+    "name": "Zharokov - Mynbayev st.",
+    "latitude": 43.2374,
+    "longitude": 76.8995,
+    "time": "2026-12-09T04:02:02Z",
+    "value": 70.4,
+    "distance_m": 80
+   },
+   "pm10": {
+    "source": "AirGradient",
+    "station_id": 19811366,
+    "name": "Zharokov - Mynbayev st.",
+    "latitude": 43.2374,
+    "longitude": 76.8995,
+    "time": "2026-12-09T04:02:02Z",
+    "value": 101.2,
+    "distance_m": 80
+   },
+   "atmp": {
+    "source": "AirGradient",
+    "station_id": 19811366,
+    "name": "Zharokov - Mynbayev st.",
+    "latitude": 43.2374,
+    "longitude": 76.8995,
+    "time": "2026-12-09T04:02:02Z",
+    "value": 3.2,
+    "distance_m": 80
+   },
+   "rhum": {
+    "source": "AirGradient",
+    "station_id": 19811366,
+    "name": "Zharokov - Mynbayev st.",
+    "latitude": 43.2374,
+    "longitude": 76.8995,
+    "time": "2026-12-09T04:02:02Z",
+    "value": 52.0,
+    "distance_m": 80
+   }
+  },
+  "pm25_pm10_ratio": 0.6957,
+  "hourly": {
+   "pm25": 66.9,
+   "nowcast_pm25": 65.5,
+   "aqi_pm25": 158,
+   "pm10": 97.83,
+   "nowcast_pm10": 98.0,
+   "aqi_pm10": 72,
+   "aqi_pm": 158,
+   "aqi_components": [
+    "pm25",
+    "pm10"
+   ],
+   "dominant": "pm25",
+   "hour_utc": "2026-12-09T03:00:00Z",
+   "delta": {
+    "pm25_1h": 7.0,
+    "aqi_pm_1h": 0,
+    "pm25_2h": 4.3,
+    "aqi_pm_2h": -1,
+    "pm25_3h": 2.8,
+    "aqi_pm_3h": -3
+   },
+   "status": "stable"
+  },
+  "role": "primary",
+  "category": "Вредно",
+  "advice": "Всем сократить длительную интенсивную активность; чувствительным группам избегать её."
+ },
+ "alerts": [],
+ "weather": {
+  "Алматы (район ЖК Арай)": {
+   "model_time_utc": "2026-12-09T04:00:00Z",
+   "source": "Open-Meteo (model)",
+   "interval_seconds": 900,
+   "values": {
+    "temperature_2m": -4.3,
+    "relative_humidity_2m": 88.0,
+    "wind_speed_10m": 1.45,
+    "wind_direction_10m": 333.0,
+    "surface_pressure": 692.76,
+    "precipitation": 0.0
+   },
+   "units": {
+    "time": "iso8601",
+    "interval": "seconds",
+    "temperature_2m": "°C",
+    "relative_humidity_2m": "%",
+    "wind_speed_10m": "м/с",
+    "wind_direction_10m": "°",
+    "surface_pressure": "мм рт. ст.",
+    "precipitation": "mm"
+   }
+  }
+ },
+ "errors": [],
+ "attribution": "AirGradient Map API and named data providers (https://www.airgradient.com/air-quality-api); Open-Meteo model (https://open-meteo.com/)"
+}
