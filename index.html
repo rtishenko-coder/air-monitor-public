@@ -53,6 +53,9 @@ dt{color:var(--muted)}dd{margin:0;text-align:right}
 .banner span{font-weight:400;display:block;font-size:14px;margin-top:2px}
 .chart svg{display:block;width:100%;height:auto}
 .chart text{font-family:var(--mono);font-size:11px;fill:var(--muted)}
+.chart .zl{font-family:var(--font);font-size:10px}
+.chart .lv{fill:var(--ink);font-weight:600}
+.trendline{font-size:14px;margin:-4px 0 6px;color:var(--muted)}
 .foot{font-size:12px;color:var(--muted)}
 .err{padding:16px;border:1px solid var(--bad);border-radius:10px;color:var(--bad)}
 </style>
@@ -76,18 +79,38 @@ function lh(ms){return Number(new Intl.DateTimeFormat("ru-RU",{timeZone:"Asia/Qy
 function chart(R,m){
 var H=R.history,S=H&&H.stations&&H.stations[m.station_id];
 if(!S||!S.pm25||!S.pm25.length)return "";
-var v=S.pm25,n=v.length,end=new Date(H.end_utc).getTime(),W=720,HT=230,L=34,RR=6,T=10,B=26,pw=W-L-RR,ph=HT-T-B,mx=0,mi=-1;
-v.forEach(function(x,i){if(x!=null&&x>mx){mx=x;mi=i}});
+var v=S.pm25,n=v.length,end=new Date(H.end_utc).getTime(),W=520,HT=250,L=42,RR=66,T=14,B=26,pw=W-L-RR,ph=HT-T-B,mx=0,mi=-1,last=-1;
+v.forEach(function(x,i){if(x!=null){last=i;if(x>mx){mx=x;mi=i}}});
 if(mi<0)return "";
-var top=Math.max(40,Math.ceil(mx/10)*10),bw=pw/n,s="<svg viewBox='0 0 "+W+" "+HT+"' role='img' aria-label='PM2.5 по часам за последние 24 часа'>";
-v.forEach(function(x,i){var t=end-(n-1-i)*3600000,cx=L+i*bw+bw/2;
-if(x!=null){var h=Math.max(1,ph*x/top),a=aqi25(x);s+="<rect x='"+(L+i*bw+1.5).toFixed(1)+"' y='"+(T+ph-h).toFixed(1)+"' width='"+(bw-3).toFixed(1)+"' height='"+h.toFixed(1)+"' rx='2' fill='"+aqiColor(a)+"'><title>"+String(lh(t)).padStart(2,"0")+":00 — PM2.5 "+f1(x)+" µg/m³, AQI "+a+"</title></rect>"}
-else{s+="<circle cx='"+cx.toFixed(1)+"' cy='"+(T+ph-3)+"' r='2' style='fill:var(--muted)'><title>нет данных</title></circle>"}
-if(lh(t)%3===0)s+="<text x='"+cx.toFixed(1)+"' y='"+(HT-8)+"' text-anchor='middle'>"+String(lh(t)).padStart(2,"0")+"</text>"});
-[35.4,55.4,125.4].forEach(function(t){if(t<top){var y=T+ph-ph*t/top;s+="<line x1='"+L+"' x2='"+(W-RR)+"' y1='"+y.toFixed(1)+"' y2='"+y.toFixed(1)+"' style='stroke:var(--ink);stroke-opacity:.45' stroke-dasharray='4 3'/><text x='"+(L-4)+"' y='"+(y+4).toFixed(1)+"' text-anchor='end'>"+t.toString().replace(".",",")+"</text>"}});
-s+="<line x1='"+L+"' x2='"+(W-RR)+"' y1='"+(T+ph)+"' y2='"+(T+ph)+"' style='stroke:var(--muted)'/></svg>";
-var tm=end-(n-1-mi)*3600000;
-return "<section class='card chart' style='margin-top:16px'><h2>PM2.5 за последние 24 часа</h2>"+s+"<div class='note'>Столбец — средний PM2.5 за час на станции «"+esc(m.name)+"», цвет — категория AQI. Максимум "+f1(mx)+" µg/m³ в "+String(lh(tm)).padStart(2,"0")+":00. Пунктир — границы категорий AQI. Время местное, по оси часы начала.</div></section>"}
+var top=Math.max(40,Math.ceil(mx*1.15/10)*10),bw=pw/n;
+function Y(x){return T+ph-ph*x/top}
+function X(i){return L+i*bw+bw/2}
+function hr(i){return lh(end-(n-1-i)*3600000)}
+function p2(i){return String(hr(i)).padStart(2,"0")}
+var s="<svg viewBox='0 0 "+W+" "+HT+"' role='img' aria-label='PM2.5 по часам за последние 24 часа'>";
+[[0,9,"Хорошо",50],[9,35.4,"Умеренно",100],[35.4,55.4,"Для чувств.",150],[55.4,125.4,"Вредно",200],[125.4,225.4,"Очень вредно",300]].forEach(function(z){
+if(z[0]>=top)return;var y1=Y(Math.min(z[1],top)),y2=Y(z[0]);
+s+="<rect x='"+L+"' y='"+y1.toFixed(1)+"' width='"+pw+"' height='"+(y2-y1).toFixed(1)+"' fill='"+aqiColor(z[3])+"' fill-opacity='.12'/>";
+if(y2-y1>=12)s+="<text class='zl' x='"+(W-RR+6)+"' y='"+((y1+y2)/2+3).toFixed(1)+"'>"+z[2]+"</text>"});
+for(var i=0;i<n;i++){var h=hr(i);if(h>=23||h<7)s+="<rect x='"+(L+i*bw).toFixed(1)+"' y='"+T+"' width='"+bw.toFixed(1)+"' height='"+ph+"' style='fill:var(--ink);fill-opacity:.07'/>"}
+v.forEach(function(x,i){
+if(x!=null){var hh=Math.max(1,ph*x/top),a=aqi25(x);s+="<rect x='"+(L+i*bw+1.5).toFixed(1)+"' y='"+(T+ph-hh).toFixed(1)+"' width='"+(bw-3).toFixed(1)+"' height='"+hh.toFixed(1)+"' rx='2' fill='"+aqiColor(a)+"'><title>"+p2(i)+":00 — PM2.5 "+f1(x)+" µg/m³, AQI "+a+"</title></rect>"}
+else{s+="<circle cx='"+X(i).toFixed(1)+"' cy='"+(T+ph-3)+"' r='2' style='fill:var(--muted)'><title>нет данных</title></circle>"}
+if(hr(i)%3===0)s+="<text x='"+X(i).toFixed(1)+"' y='"+(HT-8)+"' text-anchor='middle'>"+p2(i)+"</text>"});
+[35.4,55.4,125.4].forEach(function(t){if(t<top){var y=Y(t);s+="<line x1='"+L+"' x2='"+(W-RR)+"' y1='"+y.toFixed(1)+"' y2='"+y.toFixed(1)+"' style='stroke:var(--ink);stroke-opacity:.35' stroke-dasharray='4 3'/><text x='"+(L-4)+"' y='"+(y+4).toFixed(1)+"' text-anchor='end'>"+t.toString().replace(".",",")+"</text>"}});
+s+="<line x1='"+L+"' x2='"+(W-RR)+"' y1='"+(T+ph)+"' y2='"+(T+ph)+"' style='stroke:var(--muted)'/>";
+var d="",pen=false;
+for(var i=0;i<n;i++){var w=[];for(var j=Math.max(0,i-2);j<=i;j++)if(v[j]!=null)w.push(v[j]);
+if(v[i]!=null&&w.length>=2){var av=w.reduce(function(p,c){return p+c},0)/w.length;d+=(pen?"L":"M")+X(i).toFixed(1)+" "+Y(av).toFixed(1)+" ";pen=true}else pen=false}
+if(d)s+="<path d='"+d+"' fill='none' style='stroke:var(--card)' stroke-opacity='.8' stroke-width='4.5' stroke-linejoin='round' stroke-linecap='round'/><path d='"+d+"' fill='none' style='stroke:var(--ink)' stroke-width='2' stroke-linejoin='round' stroke-linecap='round'><title>Скользящее среднее за 3 часа</title></path>";
+if(last>=0){var lx=X(last);s+="<rect x='"+(L+last*bw+1.5).toFixed(1)+"' y='"+Y(v[last]).toFixed(1)+"' width='"+(bw-3).toFixed(1)+"' height='"+(T+ph-Y(v[last])).toFixed(1)+"' rx='2' fill='none' style='stroke:var(--ink)' stroke-width='1.5'/><text class='lv' x='"+lx.toFixed(1)+"' y='"+Math.max(T+9,Y(v[last])-6).toFixed(1)+"' text-anchor='middle'>"+f1(v[last])+"</text>"}
+if(mi<=last-3){var mxp=X(mi),anc=mxp<L+30?"start":"middle";s+="<text class='lv' x='"+mxp.toFixed(1)+"' y='"+Math.max(T+9,Y(mx)-6).toFixed(1)+"' text-anchor='"+anc+"'>макс "+f1(mx)+"</text>"}
+s+="</svg>";
+var pts=[];for(var i=Math.max(0,n-6);i<n;i++)if(v[i]!=null)pts.push([i,v[i]]);
+var tl="";
+if(pts.length>=4){var mxi=0,myi=0;pts.forEach(function(p){mxi+=p[0];myi+=p[1]});mxi/=pts.length;myi/=pts.length;var num_=0,den=0;pts.forEach(function(p){num_+=(p[0]-mxi)*(p[1]-myi);den+=(p[0]-mxi)*(p[0]-mxi)});var sl=num_/den,cl=sl>1?"up":(sl<-1?"down":"flat"),ar=sl>1?"↑ растёт ":(sl<-1?"↓ падает ":"→ стабильно ");
+tl="<div class='trendline'>Тренд за 6 ч: <span class='num "+cl+"'>"+ar+(sl>0?"+":"")+f1(sl)+" µg/m³/ч</span></div>"}
+return "<section class='card chart' style='margin-top:16px'><h2>PM2.5 за последние 24 часа</h2>"+tl+s+"<div class='note'>Столбец — средний PM2.5 за час на станции «"+esc(m.name)+"», цвет — категория AQI. Линия — скользящее среднее за 3 часа, серый фон — ночь (23:00–07:00). Максимум "+f1(mx)+" µg/m³ в "+p2(mi)+":00. Время местное, по оси часы начала.</div></section>"}
 var RUN=null;
 function stampTick(){if(!RUN)return;var min=Math.max(0,Math.floor((Date.now()-new Date(RUN).getTime())/60000)),t=min<1?"только что":min<60?min+" мин назад":Math.floor(min/60)+" ч "+(min%60)+" мин назад",e=$("stamp");e.innerHTML="Обновлено: "+t+(min>120?"<span class='stale'>данные устарели</span>":"");e.title=loc(RUN,true)}
 setInterval(stampTick,30000);
