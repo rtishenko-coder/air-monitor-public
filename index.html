@@ -88,12 +88,13 @@ if(lh(t)%3===0)s+="<text x='"+cx.toFixed(1)+"' y='"+(HT-8)+"' text-anchor='middl
 s+="<line x1='"+L+"' x2='"+(W-RR)+"' y1='"+(T+ph)+"' y2='"+(T+ph)+"' style='stroke:var(--muted)'/></svg>";
 var tm=end-(n-1-mi)*3600000;
 return "<section class='card chart' style='margin-top:16px'><h2>PM2.5 за последние 24 часа</h2>"+s+"<div class='note'>Столбец — средний PM2.5 за час на станции «"+esc(m.name)+"», цвет — категория AQI. Максимум "+f1(mx)+" µg/m³ в "+String(lh(tm)).padStart(2,"0")+":00. Пунктир — границы категорий AQI. Время местное, по оси часы начала.</div></section>"}
+var RUN=null;
+function stampTick(){if(!RUN)return;var min=Math.max(0,Math.floor((Date.now()-new Date(RUN).getTime())/60000)),t=min<1?"только что":min<60?min+" мин назад":Math.floor(min/60)+" ч "+(min%60)+" мин назад",e=$("stamp");e.innerHTML="Обновлено: "+t+(min>120?"<span class='stale'>данные устарели</span>":"");e.title=loc(RUN,true)}
+setInterval(stampTick,30000);
 function render(R){
 var m=R.selected_station,h=m.hourly,cur=m.current,c=R.city_almaty,col=aqiColor(h.aqi_pm);
 document.documentElement.style.setProperty("--aqi",col);
-var st=loc(R.run_utc,true);
-var age=(Date.now()-new Date(R.run_utc).getTime())/3600000;
-$("stamp").innerHTML="Обновлено: "+esc(st)+(age>2?"<span class='stale'>данным "+Math.round(age)+" ч</span>":"");
+RUN=R.run_utc;stampTick();
 var html="";
 if(h.aqi_pm>=151)html+="<div class='banner' style='margin-bottom:16px'>Внимание: "+esc(m.category)+", AQI "+h.aqi_pm+"</div>";
 html+="<section class='hero'><div><div class='lbl'>AQI (PM2.5, час)</div><div class='big num'>"+h.aqi_pm+"</div></div><div><div class='cat'>"+esc(m.category)+"</div><div class='adv'>"+esc(m.advice)+"</div><div class='where'>Станция "+esc(m.name)+", "+m.distance_m+" м. Час начался в "+loc(h.hour_utc)+".</div></div></section>";
