@@ -1,53 +1,53 @@
 {
- "run_utc": "2026-12-09T13:25:08Z",
- "run_local": "2026-12-09T18:25:08+05:00",
+ "run_utc": "2026-12-09T13:26:58Z",
+ "run_local": "2026-12-09T18:26:58+05:00",
  "last_completed_hour_start_utc": "2026-12-09T12:00:00Z",
  "city_almaty": {
   "pm25": {
    "count": 136,
-   "median": 73.69999999999999,
-   "mean": 75.47,
+   "median": 75.2,
+   "mean": 76.31,
    "min": 0.0,
-   "max": 125.2,
+   "max": 134.5,
    "zero_count": 1,
    "oldest_measurement_utc": "2026-12-09T12:53:06Z",
-   "newest_measurement_utc": "2026-12-09T13:23:56Z",
+   "newest_measurement_utc": "2026-12-09T13:25:54Z",
    "available_valid": 136,
    "excluded_not_fresh": 0
   },
   "pm10": {
    "count": 139,
-   "median": 106.3,
-   "mean": 108.7,
+   "median": 107.0,
+   "mean": 109.77,
    "min": 0.0,
-   "max": 196.72,
+   "max": 193.32,
    "zero_count": 1,
    "oldest_measurement_utc": "2026-12-09T12:53:06Z",
-   "newest_measurement_utc": "2026-12-09T13:23:56Z",
+   "newest_measurement_utc": "2026-12-09T13:25:54Z",
    "available_valid": 139,
    "excluded_not_fresh": 0
   },
   "atmp": {
    "count": 139,
-   "median": 5.0,
-   "mean": 5.01,
-   "min": -4.69,
+   "median": 4.9,
+   "mean": 5.0,
+   "min": -4.7,
    "max": 9.9,
    "zero_count": 0,
    "oldest_measurement_utc": "2026-12-09T12:53:06Z",
-   "newest_measurement_utc": "2026-12-09T13:23:56Z",
+   "newest_measurement_utc": "2026-12-09T13:25:54Z",
    "available_valid": 139,
    "excluded_not_fresh": 0
   },
   "rhum": {
    "count": 139,
    "median": 48.0,
-   "mean": 47.68,
+   "mean": 47.7,
    "min": 23.0,
    "max": 100.0,
    "zero_count": 0,
    "oldest_measurement_utc": "2026-12-09T12:53:06Z",
-   "newest_measurement_utc": "2026-12-09T13:23:56Z",
+   "newest_measurement_utc": "2026-12-09T13:25:54Z",
    "available_valid": 139,
    "excluded_not_fresh": 0
   },
@@ -58,13 +58,13 @@
  },
  "local_pm25_2km": {
   "count": 7,
-  "median": 79.7,
-  "mean": 83.04,
+  "median": 78.0,
+  "mean": 82.47,
   "min": 75.5,
   "max": 96.0,
   "zero_count": 0,
   "oldest_measurement_utc": "2026-12-09T12:53:06Z",
-  "newest_measurement_utc": "2026-12-09T13:22:04Z"
+  "newest_measurement_utc": "2026-12-09T13:25:21Z"
  },
  "local_pm25_nearest3": {
   "count": 3,
@@ -311,8 +311,8 @@
      "name": "Turğyt Özal – Yesenzhanov",
      "latitude": 43.2406,
      "longitude": 76.8824,
-     "time": "2026-12-09T13:16:20Z",
-     "value": 79.7,
+     "time": "2026-12-09T13:25:21Z",
+     "value": 75.7,
      "distance_m": 1400
     },
     "pm10": {
@@ -321,8 +321,8 @@
      "name": "Turğyt Özal – Yesenzhanov",
      "latitude": 43.2406,
      "longitude": 76.8824,
-     "time": "2026-12-09T13:16:20Z",
-     "value": 112.5,
+     "time": "2026-12-09T13:25:21Z",
+     "value": 109.4,
      "distance_m": 1400
     },
     "atmp": {
@@ -331,7 +331,7 @@
      "name": "Turğyt Özal – Yesenzhanov",
      "latitude": 43.2406,
      "longitude": 76.8824,
-     "time": "2026-12-09T13:16:20Z",
+     "time": "2026-12-09T13:25:21Z",
      "value": 4.8,
      "distance_m": 1400
     },
@@ -341,12 +341,12 @@
      "name": "Turğyt Özal – Yesenzhanov",
      "latitude": 43.2406,
      "longitude": 76.8824,
-     "time": "2026-12-09T13:16:20Z",
-     "value": 49.0,
+     "time": "2026-12-09T13:25:21Z",
+     "value": 48.0,
      "distance_m": 1400
     }
    },
-   "pm25_pm10_ratio": 0.7084,
+   "pm25_pm10_ratio": 0.692,
    "hourly": {
     "pm25": 82.2,
     "nowcast_pm25": 80.0,
