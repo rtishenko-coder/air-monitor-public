@@ -1,29 +1,29 @@
 {
- "run_utc": "2026-12-16T08:04:15Z",
- "run_local": "2026-12-16T13:04:15+05:00",
+ "run_utc": "2026-12-16T08:05:30Z",
+ "run_local": "2026-12-16T13:05:30+05:00",
  "last_completed_hour_start_utc": "2026-12-16T07:00:00Z",
  "city_almaty": {
   "pm25": {
    "count": 141,
    "median": 37.5,
-   "mean": 35.19,
+   "mean": 35.17,
    "min": 6.0,
    "max": 108.2,
    "zero_count": 0,
    "oldest_measurement_utc": "2026-12-16T07:36:20Z",
-   "newest_measurement_utc": "2026-12-16T08:03:58Z",
+   "newest_measurement_utc": "2026-12-16T08:04:27Z",
    "available_valid": 141,
    "excluded_not_fresh": 0
   },
   "pm10": {
    "count": 141,
    "median": 52.7,
-   "mean": 50.43,
+   "mean": 50.36,
    "min": 7.1,
    "max": 145.3,
    "zero_count": 0,
    "oldest_measurement_utc": "2026-12-16T07:36:20Z",
-   "newest_measurement_utc": "2026-12-16T08:03:58Z",
+   "newest_measurement_utc": "2026-12-16T08:04:27Z",
    "available_valid": 141,
    "excluded_not_fresh": 0
   },
@@ -35,7 +35,7 @@
    "max": 16.7,
    "zero_count": 1,
    "oldest_measurement_utc": "2026-12-16T07:36:20Z",
-   "newest_measurement_utc": "2026-12-16T08:03:58Z",
+   "newest_measurement_utc": "2026-12-16T08:04:27Z",
    "available_valid": 140,
    "excluded_not_fresh": 0
   },
@@ -47,7 +47,7 @@
    "max": 60.98,
    "zero_count": 0,
    "oldest_measurement_utc": "2026-12-16T07:36:20Z",
-   "newest_measurement_utc": "2026-12-16T08:03:58Z",
+   "newest_measurement_utc": "2026-12-16T08:04:27Z",
    "available_valid": 139,
    "excluded_not_fresh": 0
   },
