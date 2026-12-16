@@ -180,7 +180,7 @@ return card("PM2.5 и погода",body,sent+"Почасовая модель O
 function bins(ix,arr,v,defs){return defs.map(function(d){var a=ix.filter(function(i){return d[1](arr[i])}).map(function(i){return v[i]});return [d[0],a.length,mean(a)]})}
 function btbl(head,b){return "<div class='tw' style='margin-top:10px'><table style='min-width:0'><thead><tr><th>"+head+"</th><th class='r'>Часов</th><th class='r'>Средний PM2.5</th></tr></thead><tbody>"+b.map(function(x){return "<tr><td>"+x[0]+"</td><td class='r num'>"+x[1]+"</td><td class='r num'>"+(x[2]==null?"—":f1(x[2]))+"</td></tr>"}).join("")+"</tbody></table></div>"}
 function mix(R,m){
-var M=R.mixing,H=R.history,X=H&&H.mixing,S=H&&H.stations&&H.stations[m.station_id],th=(X&&X.thresholds)||(M&&M.thresholds)||{blh_m:[300,800],dt850_c:[-2,0]},body="",sent="",any=false;
+var M=R.mixing,H=R.history,X=H&&H.mixing,S=H&&H.stations&&H.stations[m.station_id],th=(X&&X.thresholds)||(M&&M.thresholds)||{blh_m:[100,300],dt850_c:[-2,0]},body="",sent="",any=false;
 var BC={very_low:"очень низкий",low:"низкий",higher:"более высокий"},IC={inversion:"есть инверсия",weak:"слабая или изотермия",none:"нет"};
 if(M&&(M.blh_m!=null||M.dt850_c!=null)){any=true;body+="<dl>";
 if(M.blh_m!=null)body+=row("Высота слоя перемешивания",M.blh_m+" м ("+(BC[M.blh_class]||"—")+")");
@@ -201,7 +201,7 @@ if(id.length>=24){any=true;var b2=bins(id,X.dt850,v,[["инверсия (от "+
 body+=btbl("Инверсия",b2);
 if(b2[0][1]>=6&&b2[2][1]>=6&&b2[2][2]>0)sent="При инверсии PM2.5 в среднем "+f1(b2[0][2])+", без неё — "+f1(b2[2][2])+" ("+(b2[0][2]>=b2[2][2]?"в "+f1(b2[0][2]/b2[2][2])+" раза выше при инверсии":"здесь инверсия PM2.5 не повышает")+"). "}}}
 if(!any)return "";
-return card("PM2.5 и перемешивание воздуха",body,sent+"Индикаторы модели Open-Meteo для района, не измерение. Инверсия оценена по разности температур на высоте около 1,5 км над уровнем моря и у земли, пороги ориентировочные и будут уточняться по накопленным данным. Связь не доказывает причину; на малом числе часов выводы ненадёжны.")}
+return card("PM2.5 и перемешивание воздуха",body,sent+"Индикаторы модели Open-Meteo для района, не измерение. Инверсия оценена по разности температур на высоте около 1,5 км над уровнем моря и у земли, пороги высоты слоя подобраны по первой зимней неделе и будут уточняться. Связь не доказывает причину; на малом числе часов выводы ненадёжны.")}
 var RUN=null;
 function stampTick(){if(!RUN)return;var min=Math.max(0,Math.floor((Date.now()-new Date(RUN).getTime())/60000)),t=min<1?"только что":min<60?min+" мин назад":Math.floor(min/60)+" ч "+(min%60)+" мин назад",e=$("stamp");e.innerHTML="Обновлено: "+t+(min>120?"<span class='stale'>данные устарели</span>":"");e.title=loc(RUN,true)}
 setInterval(stampTick,30000);
