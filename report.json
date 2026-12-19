@@ -1,53 +1,53 @@
 {
- "run_utc": "2026-12-19T20:05:33Z",
- "run_local": "2026-12-20T01:05:33+05:00",
- "last_completed_hour_start_utc": "2026-12-19T19:00:00Z",
+ "run_utc": "2026-12-19T21:05:36Z",
+ "run_local": "2026-12-20T02:05:36+05:00",
+ "last_completed_hour_start_utc": "2026-12-19T20:00:00Z",
  "city_almaty": {
   "pm25": {
    "count": 141,
-   "median": 97.6,
-   "mean": 120.43,
+   "median": 98.3,
+   "mean": 108.39,
    "min": 0.0,
-   "max": 501.1,
+   "max": 434.0,
    "zero_count": 1,
-   "oldest_measurement_utc": "2026-12-19T19:22:21Z",
-   "newest_measurement_utc": "2026-12-19T20:04:50Z",
+   "oldest_measurement_utc": "2026-12-19T20:47:43Z",
+   "newest_measurement_utc": "2026-12-19T21:04:56Z",
    "available_valid": 141,
    "excluded_not_fresh": 0
   },
   "pm10": {
    "count": 141,
-   "median": 128.7,
-   "mean": 146.87,
-   "min": 0.5,
-   "max": 487.4,
+   "median": 133.1,
+   "mean": 136.58,
+   "min": 0.1,
+   "max": 439.1,
    "zero_count": 0,
-   "oldest_measurement_utc": "2026-12-19T19:22:21Z",
-   "newest_measurement_utc": "2026-12-19T20:04:50Z",
+   "oldest_measurement_utc": "2026-12-19T20:47:43Z",
+   "newest_measurement_utc": "2026-12-19T21:04:56Z",
    "available_valid": 141,
    "excluded_not_fresh": 0
   },
   "atmp": {
    "count": 141,
    "median": 7.4,
-   "mean": 7.34,
-   "min": -2.48,
-   "max": 13.22,
+   "mean": 7.31,
+   "min": -3.55,
+   "max": 12.95,
    "zero_count": 0,
-   "oldest_measurement_utc": "2026-12-19T19:22:21Z",
-   "newest_measurement_utc": "2026-12-19T20:04:50Z",
+   "oldest_measurement_utc": "2026-12-19T20:47:43Z",
+   "newest_measurement_utc": "2026-12-19T21:04:56Z",
    "available_valid": 141,
    "excluded_not_fresh": 0
   },
   "rhum": {
    "count": 140,
    "median": 41.0,
-   "mean": 40.9,
+   "mean": 40.97,
    "min": 20.0,
-   "max": 89.82,
+   "max": 100.0,
    "zero_count": 0,
-   "oldest_measurement_utc": "2026-12-19T19:22:21Z",
-   "newest_measurement_utc": "2026-12-19T20:04:50Z",
+   "oldest_measurement_utc": "2026-12-19T20:47:43Z",
+   "newest_measurement_utc": "2026-12-19T21:04:56Z",
    "available_valid": 140,
    "excluded_not_fresh": 0
   },
@@ -60,23 +60,23 @@
  },
  "local_pm25_2km": {
   "count": 7,
-  "median": 27.6,
-  "mean": 35.1,
-  "min": 12.7,
-  "max": 65.7,
+  "median": 17.8,
+  "mean": 40.44,
+  "min": 10.1,
+  "max": 98.3,
   "zero_count": 0,
-  "oldest_measurement_utc": "2026-12-19T19:52:32Z",
-  "newest_measurement_utc": "2026-12-19T20:04:00Z"
+  "oldest_measurement_utc": "2026-12-19T20:56:29Z",
+  "newest_measurement_utc": "2026-12-19T21:04:43Z"
  },
  "local_pm25_nearest3": {
   "count": 3,
-  "median": 23.1,
-  "mean": 22.87,
-  "min": 17.9,
-  "max": 27.6,
+  "median": 16.5,
+  "mean": 15.67,
+  "min": 12.7,
+  "max": 17.8,
   "zero_count": 0,
-  "oldest_measurement_utc": "2026-12-19T20:00:27Z",
-  "newest_measurement_utc": "2026-12-19T20:02:28Z"
+  "oldest_measurement_utc": "2026-12-19T20:56:29Z",
+  "newest_measurement_utc": "2026-12-19T21:04:43Z"
  },
  "local_stations": [
   {
@@ -91,8 +91,8 @@
      "name": "Zharokov - Mynbayev st.",
      "latitude": 43.2374,
      "longitude": 76.8995,
-     "time": "2026-12-19T20:02:28Z",
-     "value": 23.1,
+     "time": "2026-12-19T20:56:29Z",
+     "value": 17.8,
      "distance_m": 80
     },
     "pm10": {
@@ -101,8 +101,8 @@
      "name": "Zharokov - Mynbayev st.",
      "latitude": 43.2374,
      "longitude": 76.8995,
-     "time": "2026-12-19T20:02:28Z",
-     "value": 38.5,
+     "time": "2026-12-19T20:56:29Z",
+     "value": 30.8,
      "distance_m": 80
     },
     "atmp": {
@@ -111,7 +111,7 @@
      "name": "Zharokov - Mynbayev st.",
      "latitude": 43.2374,
      "longitude": 76.8995,
-     "time": "2026-12-19T20:02:28Z",
+     "time": "2026-12-19T20:56:29Z",
      "value": 8.2,
      "distance_m": 80
     },
@@ -121,33 +121,33 @@
      "name": "Zharokov - Mynbayev st.",
      "latitude": 43.2374,
      "longitude": 76.8995,
-     "time": "2026-12-19T20:02:28Z",
-     "value": 42.0,
+     "time": "2026-12-19T20:56:29Z",
+     "value": 41.0,
      "distance_m": 80
     }
    },
-   "pm25_pm10_ratio": 0.6,
+   "pm25_pm10_ratio": 0.5779,
    "hourly": {
-    "pm25": 24.0,
-    "nowcast_pm25": 32.0,
-    "aqi_pm25": 94,
-    "pm10": 38.8,
-    "nowcast_pm10": 48.0,
-    "aqi_pm10": 44,
-    "aqi_pm": 94,
+    "pm25": 19.7,
+    "nowcast_pm25": 25.8,
+    "aqi_pm25": 82,
+    "pm10": 32.93,
+    "nowcast_pm10": 40.0,
+    "aqi_pm10": 37,
+    "aqi_pm": 82,
     "aqi_components": [
      "pm25",
      "pm10"
     ],
     "dominant": "pm25",
-    "hour_utc": "2026-12-19T19:00:00Z",
+    "hour_utc": "2026-12-19T20:00:00Z",
     "delta": {
-     "pm25_1h": -1.3,
-     "aqi_pm_1h": -18,
-     "pm25_2h": -28.3,
-     "aqi_pm_2h": -55,
-     "pm25_3h": -22.5,
-     "aqi_pm_3h": -59
+     "pm25_1h": -4.3,
+     "aqi_pm_1h": -12,
+     "pm25_2h": -5.6,
+     "aqi_pm_2h": -30,
+     "pm25_3h": -32.6,
+     "aqi_pm_3h": -67
     },
     "status": "better"
    },
@@ -167,8 +167,8 @@
      "name": "№12 Qalalyq emhana",
      "latitude": 43.2355,
      "longitude": 76.9113,
-     "time": "2026-12-19T20:00:27Z",
-     "value": 17.9,
+     "time": "2026-12-19T21:03:27Z",
+     "value": 12.7,
      "distance_m": 1016
     },
     "pm10": {
@@ -177,8 +177,8 @@
      "name": "№12 Qalalyq emhana",
      "latitude": 43.2355,
      "longitude": 76.9113,
-     "time": "2026-12-19T20:00:27Z",
-     "value": 30.8,
+     "time": "2026-12-19T21:03:27Z",
+     "value": 22.3,
      "distance_m": 1016
     },
     "atmp": {
@@ -187,8 +187,8 @@
      "name": "№12 Qalalyq emhana",
      "latitude": 43.2355,
      "longitude": 76.9113,
-     "time": "2026-12-19T20:00:27Z",
-     "value": 8.1,
+     "time": "2026-12-19T21:03:27Z",
+     "value": 8.5,
      "distance_m": 1016
     },
     "rhum": {
@@ -197,33 +197,33 @@
      "name": "№12 Qalalyq emhana",
      "latitude": 43.2355,
      "longitude": 76.9113,
-     "time": "2026-12-19T20:00:27Z",
+     "time": "2026-12-19T21:03:27Z",
      "value": 40.0,
      "distance_m": 1016
     }
    },
-   "pm25_pm10_ratio": 0.5812,
+   "pm25_pm10_ratio": 0.5695,
    "hourly": {
-    "pm25": 22.5,
-    "nowcast_pm25": 27.7,
-    "aqi_pm25": 86,
-    "pm10": 36.52,
-    "nowcast_pm10": 43.0,
-    "aqi_pm10": 40,
-    "aqi_pm": 86,
+    "pm25": 15.2,
+    "nowcast_pm25": 21.4,
+    "aqi_pm25": 74,
+    "pm10": 25.71,
+    "nowcast_pm10": 34.0,
+    "aqi_pm10": 31,
+    "aqi_pm": 74,
     "aqi_components": [
      "pm25",
      "pm10"
     ],
     "dominant": "pm25",
-    "hour_utc": "2026-12-19T19:00:00Z",
+    "hour_utc": "2026-12-19T20:00:00Z",
     "delta": {
-     "pm25_1h": -6.6,
-     "aqi_pm_1h": -9,
-     "pm25_2h": -8.8,
-     "aqi_pm_2h": -18,
-     "pm25_3h": -7.1,
-     "aqi_pm_3h": -31
+     "pm25_1h": -7.3,
+     "aqi_pm_1h": -12,
+     "pm25_2h": -13.9,
+     "aqi_pm_2h": -21,
+     "pm25_3h": -16.1,
+     "aqi_pm_3h": -30
     },
     "status": "stable"
    }
@@ -240,8 +240,8 @@
      "name": "Jambyl – Nurmaqov",
      "latitude": 43.2452,
      "longitude": 76.9075,
-     "time": "2026-12-19T20:01:42Z",
-     "value": 27.6,
+     "time": "2026-12-19T21:04:43Z",
+     "value": 16.5,
      "distance_m": 1162
     },
     "pm10": {
@@ -250,8 +250,8 @@
      "name": "Jambyl – Nurmaqov",
      "latitude": 43.2452,
      "longitude": 76.9075,
-     "time": "2026-12-19T20:01:42Z",
-     "value": 42.8,
+     "time": "2026-12-19T21:04:43Z",
+     "value": 27.5,
      "distance_m": 1162
     },
     "atmp": {
@@ -260,8 +260,8 @@
      "name": "Jambyl – Nurmaqov",
      "latitude": 43.2452,
      "longitude": 76.9075,
-     "time": "2026-12-19T20:01:42Z",
-     "value": 8.2,
+     "time": "2026-12-19T21:04:43Z",
+     "value": 8.3,
      "distance_m": 1162
     },
     "rhum": {
@@ -270,33 +270,33 @@
      "name": "Jambyl – Nurmaqov",
      "latitude": 43.2452,
      "longitude": 76.9075,
-     "time": "2026-12-19T20:01:42Z",
-     "value": 42.0,
+     "time": "2026-12-19T21:04:43Z",
+     "value": 41.0,
      "distance_m": 1162
     }
    },
-   "pm25_pm10_ratio": 0.6449,
+   "pm25_pm10_ratio": 0.6,
    "hourly": {
-    "pm25": 18.9,
-    "nowcast_pm25": 31.4,
-    "aqi_pm25": 93,
-    "pm10": 33.0,
-    "nowcast_pm10": 48.0,
-    "aqi_pm10": 44,
-    "aqi_pm": 93,
+    "pm25": 18.4,
+    "nowcast_pm25": 24.9,
+    "aqi_pm25": 80,
+    "pm10": 32.64,
+    "nowcast_pm10": 40.0,
+    "aqi_pm10": 37,
+    "aqi_pm": 80,
     "aqi_components": [
      "pm25",
      "pm10"
     ],
     "dominant": "pm25",
-    "hour_utc": "2026-12-19T19:00:00Z",
+    "hour_utc": "2026-12-19T20:00:00Z",
     "delta": {
-     "pm25_1h": -21.2,
-     "aqi_pm_1h": -29,
-     "pm25_2h": -31.2,
-     "aqi_pm_2h": -39,
-     "pm25_3h": -17.0,
-     "aqi_pm_3h": -33
+     "pm25_1h": -0.5,
+     "aqi_pm_1h": -13,
+     "pm25_2h": -21.7,
+     "aqi_pm_2h": -42,
+     "pm25_3h": -31.7,
+     "aqi_pm_3h": -52
     },
     "status": "better"
    }
@@ -313,8 +313,8 @@
      "name": "Turğyt Özal – Yesenzhanov",
      "latitude": 43.2406,
      "longitude": 76.8824,
-     "time": "2026-12-19T19:52:32Z",
-     "value": 42.8,
+     "time": "2026-12-19T21:04:28Z",
+     "value": 69.0,
      "distance_m": 1400
     },
     "pm10": {
@@ -323,8 +323,8 @@
      "name": "Turğyt Özal – Yesenzhanov",
      "latitude": 43.2406,
      "longitude": 76.8824,
-     "time": "2026-12-19T19:52:32Z",
-     "value": 62.6,
+     "time": "2026-12-19T21:04:28Z",
+     "value": 96.9,
      "distance_m": 1400
     },
     "atmp": {
@@ -333,8 +333,8 @@
      "name": "Turğyt Özal – Yesenzhanov",
      "latitude": 43.2406,
      "longitude": 76.8824,
-     "time": "2026-12-19T19:52:32Z",
-     "value": 8.3,
+     "time": "2026-12-19T21:04:28Z",
+     "value": 7.9,
      "distance_m": 1400
     },
     "rhum": {
@@ -343,33 +343,33 @@
      "name": "Turğyt Özal – Yesenzhanov",
      "latitude": 43.2406,
      "longitude": 76.8824,
-     "time": "2026-12-19T19:52:32Z",
-     "value": 41.0,
+     "time": "2026-12-19T21:04:28Z",
+     "value": 42.0,
      "distance_m": 1400
     }
    },
-   "pm25_pm10_ratio": 0.6837,
+   "pm25_pm10_ratio": 0.7121,
    "hourly": {
-    "pm25": 37.5,
-    "nowcast_pm25": 68.4,
-    "aqi_pm25": 160,
-    "pm10": 54.52,
-    "nowcast_pm10": 94.0,
-    "aqi_pm10": 70,
-    "aqi_pm": 160,
+    "pm25": 46.9,
+    "nowcast_pm25": 57.6,
+    "aqi_pm25": 152,
+    "pm10": 68.85,
+    "nowcast_pm10": 81.0,
+    "aqi_pm10": 64,
+    "aqi_pm": 152,
     "aqi_components": [
      "pm25",
      "pm10"
     ],
     "dominant": "pm25",
-    "hour_utc": "2026-12-19T19:00:00Z",
+    "hour_utc": "2026-12-19T20:00:00Z",
     "delta": {
-     "pm25_1h": -26.0,
-     "aqi_pm_1h": -22,
-     "pm25_2h": -82.9,
-     "aqi_pm_2h": -51,
-     "pm25_3h": -104.2,
-     "aqi_pm_3h": -66
+     "pm25_1h": 9.4,
+     "aqi_pm_1h": -8,
+     "pm25_2h": -16.6,
+     "aqi_pm_2h": -30,
+     "pm25_3h": -73.5,
+     "aqi_pm_3h": -59
     },
     "status": "better"
    }
@@ -386,8 +386,8 @@
      "name": "Bögenbai Batyr – Vereŝagin",
      "latitude": 43.2487,
      "longitude": 76.887,
-     "time": "2026-12-19T20:03:28Z",
-     "value": 55.9,
+     "time": "2026-12-19T20:57:28Z",
+     "value": 58.7,
      "distance_m": 1633
     },
     "pm10": {
@@ -396,8 +396,8 @@
      "name": "Bögenbai Batyr – Vereŝagin",
      "latitude": 43.2487,
      "longitude": 76.887,
-     "time": "2026-12-19T20:03:28Z",
-     "value": 83.3,
+     "time": "2026-12-19T20:57:28Z",
+     "value": 88.3,
      "distance_m": 1633
     },
     "atmp": {
@@ -406,8 +406,8 @@
      "name": "Bögenbai Batyr – Vereŝagin",
      "latitude": 43.2487,
      "longitude": 76.887,
-     "time": "2026-12-19T20:03:28Z",
-     "value": 9.4,
+     "time": "2026-12-19T20:57:28Z",
+     "value": 9.3,
      "distance_m": 1633
     },
     "rhum": {
@@ -416,33 +416,33 @@
      "name": "Bögenbai Batyr – Vereŝagin",
      "latitude": 43.2487,
      "longitude": 76.887,
-     "time": "2026-12-19T20:03:28Z",
-     "value": 38.0,
+     "time": "2026-12-19T20:57:28Z",
+     "value": 40.0,
      "distance_m": 1633
     }
    },
-   "pm25_pm10_ratio": 0.6711,
+   "pm25_pm10_ratio": 0.6648,
    "hourly": {
-    "pm25": 68.3,
-    "nowcast_pm25": 101.5,
-    "aqi_pm25": 183,
-    "pm10": 96.66,
-    "nowcast_pm10": 135.0,
-    "aqi_pm10": 91,
-    "aqi_pm": 183,
+    "pm25": 55.0,
+    "nowcast_pm25": 78.2,
+    "aqi_pm25": 167,
+    "pm10": 82.53,
+    "nowcast_pm10": 108.0,
+    "aqi_pm10": 77,
+    "aqi_pm": 167,
     "aqi_components": [
      "pm25",
      "pm10"
     ],
     "dominant": "pm25",
-    "hour_utc": "2026-12-19T19:00:00Z",
+    "hour_utc": "2026-12-19T20:00:00Z",
     "delta": {
-     "pm25_1h": -46.6,
-     "aqi_pm_1h": -27,
-     "pm25_2h": -63.6,
-     "aqi_pm_2h": -47,
-     "pm25_3h": -94.7,
-     "aqi_pm_3h": -69
+     "pm25_1h": -13.3,
+     "aqi_pm_1h": -16,
+     "pm25_2h": -59.9,
+     "aqi_pm_2h": -43,
+     "pm25_3h": -76.9,
+     "aqi_pm_3h": -63
     },
     "status": "better"
    }
@@ -459,8 +459,8 @@
      "name": "Perzenthana (Basenov 2a)",
      "latitude": 43.2221,
      "longitude": 76.8994,
-     "time": "2026-12-19T19:56:40Z",
-     "value": 12.7,
+     "time": "2026-12-19T21:00:37Z",
+     "value": 10.1,
      "distance_m": 1640
     },
     "pm10": {
@@ -469,8 +469,8 @@
      "name": "Perzenthana (Basenov 2a)",
      "latitude": 43.2221,
      "longitude": 76.8994,
-     "time": "2026-12-19T19:56:40Z",
-     "value": 21.7,
+     "time": "2026-12-19T21:00:37Z",
+     "value": 15.4,
      "distance_m": 1640
     },
     "atmp": {
@@ -479,8 +479,8 @@
      "name": "Perzenthana (Basenov 2a)",
      "latitude": 43.2221,
      "longitude": 76.8994,
-     "time": "2026-12-19T19:56:40Z",
-     "value": 8.7,
+     "time": "2026-12-19T21:00:37Z",
+     "value": 8.4,
      "distance_m": 1640
     },
     "rhum": {
@@ -489,33 +489,33 @@
      "name": "Perzenthana (Basenov 2a)",
      "latitude": 43.2221,
      "longitude": 76.8994,
-     "time": "2026-12-19T19:56:40Z",
+     "time": "2026-12-19T21:00:37Z",
      "value": 38.0,
      "distance_m": 1640
     }
    },
-   "pm25_pm10_ratio": 0.5853,
+   "pm25_pm10_ratio": 0.6558,
    "hourly": {
-    "pm25": 12.0,
-    "nowcast_pm25": 18.4,
-    "aqi_pm25": 68,
-    "pm10": 19.93,
-    "nowcast_pm10": 29.0,
-    "aqi_pm10": 27,
-    "aqi_pm": 68,
+    "pm25": 8.9,
+    "nowcast_pm25": 13.6,
+    "aqi_pm25": 59,
+    "pm10": 14.12,
+    "nowcast_pm10": 21.0,
+    "aqi_pm10": 19,
+    "aqi_pm": 59,
     "aqi_components": [
      "pm25",
      "pm10"
     ],
     "dominant": "pm25",
-    "hour_utc": "2026-12-19T19:00:00Z",
+    "hour_utc": "2026-12-19T20:00:00Z",
     "delta": {
-     "pm25_1h": -4.2,
-     "aqi_pm_1h": -12,
-     "pm25_2h": -16.2,
-     "aqi_pm_2h": -29,
-     "pm25_3h": -19.6,
-     "aqi_pm_3h": -42
+     "pm25_1h": -3.1,
+     "aqi_pm_1h": -9,
+     "pm25_2h": -7.3,
+     "aqi_pm_2h": -21,
+     "pm25_3h": -19.3,
+     "aqi_pm_3h": -38
     },
     "status": "stable"
    }
@@ -532,8 +532,8 @@
      "name": "Qazybek bi – Nurmaqov",
      "latitude": 43.2537,
      "longitude": 76.9064,
-     "time": "2026-12-19T20:04:00Z",
-     "value": 65.7,
+     "time": "2026-12-19T20:58:13Z",
+     "value": 98.3,
      "distance_m": 1971
     },
     "pm10": {
@@ -542,8 +542,8 @@
      "name": "Qazybek bi – Nurmaqov",
      "latitude": 43.2537,
      "longitude": 76.9064,
-     "time": "2026-12-19T20:04:00Z",
-     "value": 94.1,
+     "time": "2026-12-19T20:58:13Z",
+     "value": 133.1,
      "distance_m": 1971
     },
     "atmp": {
@@ -552,8 +552,8 @@
      "name": "Qazybek bi – Nurmaqov",
      "latitude": 43.2537,
      "longitude": 76.9064,
-     "time": "2026-12-19T20:04:00Z",
-     "value": 8.7,
+     "time": "2026-12-19T20:58:13Z",
+     "value": 8.5,
      "distance_m": 1971
     },
     "rhum": {
@@ -562,33 +562,33 @@
      "name": "Qazybek bi – Nurmaqov",
      "latitude": 43.2537,
      "longitude": 76.9064,
-     "time": "2026-12-19T20:04:00Z",
+     "time": "2026-12-19T20:58:13Z",
      "value": 40.0,
      "distance_m": 1971
     }
    },
-   "pm25_pm10_ratio": 0.6982,
+   "pm25_pm10_ratio": 0.7385,
    "hourly": {
-    "pm25": 63.0,
-    "nowcast_pm25": 83.9,
-    "aqi_pm25": 171,
-    "pm10": 91.02,
-    "nowcast_pm10": 116.0,
-    "aqi_pm10": 81,
-    "aqi_pm": 171,
+    "pm25": 74.9,
+    "nowcast_pm25": 79.4,
+    "aqi_pm25": 168,
+    "pm10": 106.11,
+    "nowcast_pm10": 111.0,
+    "aqi_pm10": 79,
+    "aqi_pm": 168,
     "aqi_components": [
      "pm25",
      "pm10"
     ],
     "dominant": "pm25",
-    "hour_utc": "2026-12-19T19:00:00Z",
+    "hour_utc": "2026-12-19T20:00:00Z",
     "delta": {
-     "pm25_1h": -43.3,
-     "aqi_pm_1h": -15,
-     "pm25_2h": -49.8,
-     "aqi_pm_2h": -14,
-     "pm25_3h": -16.7,
-     "aqi_pm_3h": -7
+     "pm25_1h": 11.9,
+     "aqi_pm_1h": -3,
+     "pm25_2h": -31.4,
+     "aqi_pm_2h": -18,
+     "pm25_3h": -37.9,
+     "aqi_pm_3h": -17
     },
     "status": "better"
    }
@@ -606,8 +606,8 @@
     "name": "Zharokov - Mynbayev st.",
     "latitude": 43.2374,
     "longitude": 76.8995,
-    "time": "2026-12-19T20:02:28Z",
-    "value": 23.1,
+    "time": "2026-12-19T20:56:29Z",
+    "value": 17.8,
     "distance_m": 80
    },
    "pm10": {
@@ -616,8 +616,8 @@
     "name": "Zharokov - Mynbayev st.",
     "latitude": 43.2374,
     "longitude": 76.8995,
-    "time": "2026-12-19T20:02:28Z",
-    "value": 38.5,
+    "time": "2026-12-19T20:56:29Z",
+    "value": 30.8,
     "distance_m": 80
    },
    "atmp": {
@@ -626,7 +626,7 @@
     "name": "Zharokov - Mynbayev st.",
     "latitude": 43.2374,
     "longitude": 76.8995,
-    "time": "2026-12-19T20:02:28Z",
+    "time": "2026-12-19T20:56:29Z",
     "value": 8.2,
     "distance_m": 80
    },
@@ -636,33 +636,33 @@
     "name": "Zharokov - Mynbayev st.",
     "latitude": 43.2374,
     "longitude": 76.8995,
-    "time": "2026-12-19T20:02:28Z",
-    "value": 42.0,
+    "time": "2026-12-19T20:56:29Z",
+    "value": 41.0,
     "distance_m": 80
    }
   },
-  "pm25_pm10_ratio": 0.6,
+  "pm25_pm10_ratio": 0.5779,
   "hourly": {
-   "pm25": 24.0,
-   "nowcast_pm25": 32.0,
-   "aqi_pm25": 94,
-   "pm10": 38.8,
-   "nowcast_pm10": 48.0,
-   "aqi_pm10": 44,
-   "aqi_pm": 94,
+   "pm25": 19.7,
+   "nowcast_pm25": 25.8,
+   "aqi_pm25": 82,
+   "pm10": 32.93,
+   "nowcast_pm10": 40.0,
+   "aqi_pm10": 37,
+   "aqi_pm": 82,
    "aqi_components": [
     "pm25",
     "pm10"
    ],
    "dominant": "pm25",
-   "hour_utc": "2026-12-19T19:00:00Z",
+   "hour_utc": "2026-12-19T20:00:00Z",
    "delta": {
-    "pm25_1h": -1.3,
-    "aqi_pm_1h": -18,
-    "pm25_2h": -28.3,
-    "aqi_pm_2h": -55,
-    "pm25_3h": -22.5,
-    "aqi_pm_3h": -59
+    "pm25_1h": -4.3,
+    "aqi_pm_1h": -12,
+    "pm25_2h": -5.6,
+    "aqi_pm_2h": -30,
+    "pm25_3h": -32.6,
+    "aqi_pm_3h": -67
    },
    "status": "better"
   },
@@ -673,14 +673,14 @@
  "alerts": [],
  "weather": {
   "Алматы (район ЖК Арай)": {
-   "model_time_utc": "2026-12-19T20:00:00Z",
+   "model_time_utc": "2026-12-19T21:00:00Z",
    "source": "Open-Meteo (model)",
    "interval_seconds": 900,
    "values": {
-    "temperature_2m": -2.0,
-    "relative_humidity_2m": 63.0,
-    "wind_speed_10m": 1.77,
-    "wind_direction_10m": 74.0,
+    "temperature_2m": -1.8,
+    "relative_humidity_2m": 65.0,
+    "wind_speed_10m": 2.05,
+    "wind_direction_10m": 77.0,
     "surface_pressure": 698.76,
     "precipitation": 0.0
    },
@@ -697,13 +697,13 @@
   }
  },
  "mixing": {
-  "hour_utc": "2026-12-19T20:00:00Z",
-  "blh_m": 35,
+  "hour_utc": "2026-12-19T21:00:00Z",
+  "blh_m": 45,
   "blh_class": "very_low",
-  "dt850_c": 1.5,
+  "dt850_c": 1.0,
   "inversion": "inversion",
-  "h850_asl_m": 1551,
-  "h850_agl_m": 739,
+  "h850_asl_m": 1555,
+  "h850_agl_m": 743,
   "area": "Алматы (район ЖК Арай)",
   "source": "Open-Meteo (model)",
   "thresholds": {
@@ -721,22 +721,13 @@
  "forecast": {
   "method": "persistence + change in dispersion conditions (no trained model)",
   "version": 2,
-  "current": 24.0,
+  "current": 19.7,
   "now_meteo": "neutral",
   "hours": [
    {
-    "hour_utc": "2026-12-19T20:00:00Z",
-    "local_hour": 1,
-    "expected": 24.0,
-    "blh": 35,
-    "dt850": 1.5,
-    "wind": 1.8,
-    "meteo": "neutral"
-   },
-   {
     "hour_utc": "2026-12-19T21:00:00Z",
     "local_hour": 2,
-    "expected": 24.0,
+    "expected": 19.7,
     "blh": 45,
     "dt850": 1.0,
     "wind": 2.0,
@@ -745,7 +736,7 @@
    {
     "hour_utc": "2026-12-19T22:00:00Z",
     "local_hour": 3,
-    "expected": 24.0,
+    "expected": 19.7,
     "blh": 40,
     "dt850": 0.6,
     "wind": 1.7,
@@ -754,7 +745,7 @@
    {
     "hour_utc": "2026-12-19T23:00:00Z",
     "local_hour": 4,
-    "expected": 24.0,
+    "expected": 19.7,
     "blh": 35,
     "dt850": 0.7,
     "wind": 1.4,
@@ -763,7 +754,7 @@
    {
     "hour_utc": "2026-12-20T00:00:00Z",
     "local_hour": 5,
-    "expected": 24.0,
+    "expected": 19.7,
     "blh": 35,
     "dt850": 0.8,
     "wind": 1.3,
@@ -772,7 +763,7 @@
    {
     "hour_utc": "2026-12-20T01:00:00Z",
     "local_hour": 6,
-    "expected": 24.0,
+    "expected": 19.7,
     "blh": 45,
     "dt850": 0.9,
     "wind": 1.4,
@@ -781,7 +772,7 @@
    {
     "hour_utc": "2026-12-20T02:00:00Z",
     "local_hour": 7,
-    "expected": 24.0,
+    "expected": 19.7,
     "blh": 55,
     "dt850": 1.0,
     "wind": 1.3,
@@ -790,7 +781,7 @@
    {
     "hour_utc": "2026-12-20T03:00:00Z",
     "local_hour": 8,
-    "expected": 24.0,
+    "expected": 19.7,
     "blh": 60,
     "dt850": 0.6,
     "wind": 1.3,
@@ -799,7 +790,7 @@
    {
     "hour_utc": "2026-12-20T04:00:00Z",
     "local_hour": 9,
-    "expected": 24.0,
+    "expected": 19.7,
     "blh": 50,
     "dt850": -0.9,
     "wind": 1.4,
@@ -808,7 +799,7 @@
    {
     "hour_utc": "2026-12-20T05:00:00Z",
     "local_hour": 10,
-    "expected": 24.0,
+    "expected": 19.7,
     "blh": 55,
     "dt850": -1.2,
     "wind": 1.3,
@@ -817,7 +808,7 @@
    {
     "hour_utc": "2026-12-20T06:00:00Z",
     "local_hour": 11,
-    "expected": 24.0,
+    "expected": 19.7,
     "blh": 90,
     "dt850": -1.6,
     "wind": 1.4,
@@ -826,32 +817,41 @@
    {
     "hour_utc": "2026-12-20T07:00:00Z",
     "local_hour": 12,
-    "expected": 24.0,
+    "expected": 19.7,
     "blh": 105,
     "dt850": -1.3,
     "wind": 1.0,
+    "meteo": "bad"
+   },
+   {
+    "hour_utc": "2026-12-20T08:00:00Z",
+    "local_hour": 13,
+    "expected": 19.7,
+    "blh": 110,
+    "dt850": -1.5,
+    "wind": 0.4,
     "meteo": "bad"
    }
   ],
   "marks": [
    {
     "in_hours": 3,
-    "local_hour": 3,
-    "expected": 24.0,
-    "trend": "same",
-    "meteo": "neutral"
+    "local_hour": 4,
+    "expected": 19.7,
+    "trend": "worse",
+    "meteo": "bad"
    },
    {
     "in_hours": 6,
-    "local_hour": 6,
-    "expected": 24.0,
+    "local_hour": 7,
+    "expected": 19.7,
     "trend": "worse",
     "meteo": "bad"
    },
    {
     "in_hours": 12,
-    "local_hour": 12,
-    "expected": 24.0,
+    "local_hour": 13,
+    "expected": 19.7,
     "trend": "worse",
     "meteo": "bad"
    }
@@ -859,19 +859,19 @@
   "accuracy": {
    "3": {
     "n": 166,
-    "mae": 13.4,
+    "mae": 13.6,
     "dir_n": 30,
     "dir_hit_pct": 40
    },
    "6": {
     "n": 163,
-    "mae": 19.0,
+    "mae": 19.2,
     "dir_n": 32,
     "dir_hit_pct": 62
    },
    "12": {
     "n": 157,
-    "mae": 19.8,
+    "mae": 19.7,
     "dir_n": 36,
     "dir_hit_pct": 64
    }
@@ -880,12 +880,11 @@
  "errors": [],
  "attribution": "AirGradient Map API and named data providers (https://www.airgradient.com/air-quality-api); Open-Meteo model (https://open-meteo.com/)",
  "history": {
-  "end_utc": "2026-12-19T19:00:00Z",
+  "end_utc": "2026-12-19T20:00:00Z",
   "hours": 168,
   "stations": {
    "19811366": {
     "pm25": [
-     45.8,
      59.2,
      55.6,
      58.6,
@@ -1052,10 +1051,10 @@
      46.5,
      52.3,
      25.3,
-     24.0
+     24.0,
+     19.7
     ],
     "pm10": [
-     69.45,
      87.75,
      84.48,
      86.45,
@@ -1222,12 +1221,12 @@
      68.08,
      73.91,
      40.59,
-     38.8
+     38.8,
+     32.93
     ]
    },
    "19811095": {
     "pm25": [
-     40.8,
      50.3,
      49.7,
      50.6,
@@ -1394,10 +1393,10 @@
      29.6,
      31.3,
      29.1,
-     22.5
+     22.5,
+     15.2
     ],
     "pm10": [
-     60.02,
      76.77,
      76.63,
      78.18,
@@ -1564,12 +1563,12 @@
      46.16,
      47.67,
      44.99,
-     36.52
+     36.52,
+     25.71
     ]
    },
    "19797638": {
     "pm25": [
-     43.8,
      51.2,
      48.9,
      51.5,
@@ -1736,10 +1735,10 @@
      35.9,
      50.1,
      40.1,
-     18.9
+     18.9,
+     18.4
     ],
     "pm10": [
-     64.94,
      78.64,
      74.63,
      79.7,
@@ -1906,12 +1905,12 @@
      51.57,
      73.27,
      56.79,
-     33.0
+     33.0,
+     32.64
     ]
    },
    "36908518": {
     "pm25": [
-     48.5,
      55.4,
      52.8,
      57.4,
@@ -2078,10 +2077,10 @@
      141.7,
      120.4,
      63.5,
-     37.5
+     37.5,
+     46.9
     ],
     "pm10": [
-     73.99,
      87.49,
      82.68,
      89.81,
@@ -2248,12 +2247,12 @@
      186.77,
      158.43,
      91.17,
-     54.52
+     54.52,
+     68.85
     ]
    },
    "26836515": {
     "pm25": [
-     50.1,
      54.7,
      52.2,
      54.5,
@@ -2420,10 +2419,10 @@
      163.0,
      131.9,
      114.9,
-     68.3
+     68.3,
+     55.0
     ],
     "pm10": [
-     75.8,
      83.87,
      79.18,
      83.89,
@@ -2590,12 +2589,12 @@
      213.34,
      173.12,
      149.65,
-     96.66
+     96.66,
+     82.53
     ]
    },
    "19824586": {
     "pm25": [
-     38.3,
      48.1,
      51.5,
      50.4,
@@ -2762,10 +2761,10 @@
      31.6,
      28.2,
      16.2,
-     12.0
+     12.0,
+     8.9
     ],
     "pm10": [
-     55.78,
      73.37,
      80.26,
      78.15,
@@ -2932,12 +2931,12 @@
      47.51,
      42.44,
      27.35,
-     19.93
+     19.93,
+     14.12
     ]
    },
    "19797640": {
     "pm25": [
-     52.5,
      51.9,
      50.4,
      51.0,
@@ -3104,10 +3103,10 @@
      79.7,
      112.8,
      106.3,
-     63.0
+     63.0,
+     74.9
     ],
     "pm10": [
-     82.31,
      83.0,
      79.6,
      81.37,
@@ -3274,13 +3273,13 @@
      109.57,
      153.1,
      144.97,
-     91.02
+     91.02,
+     106.11
     ]
    }
   },
   "weather": {
    "temp": [
-    -3.3,
     -3.3,
     -3.0,
     -2.5,
@@ -3447,10 +3446,10 @@
     -2.6,
     -2.6,
     -2.8,
-    -2.7
+    -2.7,
+    -2.0
    ],
    "rh": [
-    93.0,
     92.0,
     87.0,
     81.0,
@@ -3617,10 +3616,10 @@
     46.0,
     39.0,
     37.0,
-    38.0
+    38.0,
+    63.0
    ],
    "wind": [
-    0.6,
     0.4,
     0.6,
     0.5,
@@ -3787,10 +3786,10 @@
     0.3,
     0.4,
     0.4,
-    0.6
+    0.6,
+    1.8
    ],
    "wdir": [
-    141.0,
     150.0,
     135.0,
     139.0,
@@ -3957,10 +3956,10 @@
     90.0,
     83.0,
     83.0,
-    85.0
+    85.0,
+    74.0
    ],
    "pres": [
-    692.8,
     692.8,
     692.1,
     691.6,
@@ -4127,12 +4126,12 @@
     698.1,
     698.1,
     698.3,
-    698.6
+    698.6,
+    698.8
    ]
   },
   "mixing": {
    "blh": [
-    20,
     10,
     10,
     15,
@@ -4299,10 +4298,10 @@
     15,
     20,
     30,
-    30
+    30,
+    35
    ],
    "dt850": [
-    3.2,
     3.9,
     5.2,
     6.4,
@@ -4469,7 +4468,8 @@
     2.0,
     2.3,
     1.0,
-    1.7
+    1.7,
+    1.5
    ],
    "thresholds": {
     "blh_m": [
