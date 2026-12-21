@@ -1,53 +1,53 @@
 {
- "run_utc": "2026-12-21T02:05:33Z",
- "run_local": "2026-12-21T07:05:33+05:00",
+ "run_utc": "2026-12-21T02:06:25Z",
+ "run_local": "2026-12-21T07:06:25+05:00",
  "last_completed_hour_start_utc": "2026-12-21T01:00:00Z",
  "city_almaty": {
   "pm25": {
    "count": 141,
    "median": 48.4,
-   "mean": 52.13,
-   "min": 5.7,
+   "mean": 51.84,
+   "min": 5.9,
    "max": 95.4,
    "zero_count": 0,
    "oldest_measurement_utc": "2026-12-21T01:42:02Z",
-   "newest_measurement_utc": "2026-12-21T02:04:58Z",
+   "newest_measurement_utc": "2026-12-21T02:05:57Z",
    "available_valid": 141,
    "excluded_not_fresh": 0
   },
   "pm10": {
    "count": 141,
    "median": 71.5,
-   "mean": 74.78,
-   "min": 6.3,
+   "mean": 74.43,
+   "min": 6.8,
    "max": 126.9,
    "zero_count": 0,
    "oldest_measurement_utc": "2026-12-21T01:42:02Z",
-   "newest_measurement_utc": "2026-12-21T02:04:58Z",
+   "newest_measurement_utc": "2026-12-21T02:05:57Z",
    "available_valid": 141,
    "excluded_not_fresh": 0
   },
   "atmp": {
    "count": 141,
    "median": 7.2,
-   "mean": 7.02,
+   "mean": 7.03,
    "min": -3.39,
-   "max": 11.25,
+   "max": 11.36,
    "zero_count": 0,
    "oldest_measurement_utc": "2026-12-21T01:42:02Z",
-   "newest_measurement_utc": "2026-12-21T02:04:58Z",
+   "newest_measurement_utc": "2026-12-21T02:05:57Z",
    "available_valid": 141,
    "excluded_not_fresh": 0
   },
   "rhum": {
    "count": 140,
    "median": 45.0,
-   "mean": 44.98,
+   "mean": 44.91,
    "min": 22.0,
    "max": 100.0,
    "zero_count": 0,
    "oldest_measurement_utc": "2026-12-21T01:42:02Z",
-   "newest_measurement_utc": "2026-12-21T02:04:58Z",
+   "newest_measurement_utc": "2026-12-21T02:05:57Z",
    "available_valid": 140,
    "excluded_not_fresh": 0
   },
@@ -61,12 +61,12 @@
  "local_pm25_2km": {
   "count": 7,
   "median": 50.2,
-  "mean": 49.27,
-  "min": 45.4,
+  "mean": 49.04,
+  "min": 43.8,
   "max": 52.2,
   "zero_count": 0,
   "oldest_measurement_utc": "2026-12-21T01:42:02Z",
-  "newest_measurement_utc": "2026-12-21T02:03:40Z"
+  "newest_measurement_utc": "2026-12-21T02:05:38Z"
  },
  "local_pm25_nearest3": {
   "count": 3,
@@ -459,8 +459,8 @@
      "name": "Perzenthana (Basenov 2a)",
      "latitude": 43.2221,
      "longitude": 76.8994,
-     "time": "2026-12-21T01:56:37Z",
-     "value": 45.4,
+     "time": "2026-12-21T02:05:38Z",
+     "value": 43.8,
      "distance_m": 1640
     },
     "pm10": {
@@ -469,8 +469,8 @@
      "name": "Perzenthana (Basenov 2a)",
      "latitude": 43.2221,
      "longitude": 76.8994,
-     "time": "2026-12-21T01:56:37Z",
-     "value": 66.8,
+     "time": "2026-12-21T02:05:38Z",
+     "value": 63.8,
      "distance_m": 1640
     },
     "atmp": {
@@ -479,8 +479,8 @@
      "name": "Perzenthana (Basenov 2a)",
      "latitude": 43.2221,
      "longitude": 76.8994,
-     "time": "2026-12-21T01:56:37Z",
-     "value": 7.7,
+     "time": "2026-12-21T02:05:38Z",
+     "value": 7.8,
      "distance_m": 1640
     },
     "rhum": {
@@ -489,12 +489,12 @@
      "name": "Perzenthana (Basenov 2a)",
      "latitude": 43.2221,
      "longitude": 76.8994,
-     "time": "2026-12-21T01:56:37Z",
-     "value": 43.0,
+     "time": "2026-12-21T02:05:38Z",
+     "value": 42.0,
      "distance_m": 1640
     }
    },
-   "pm25_pm10_ratio": 0.6796,
+   "pm25_pm10_ratio": 0.6865,
    "hourly": {
     "pm25": 49.9,
     "nowcast_pm25": 59.4,
@@ -670,34 +670,7 @@
   "category": "Вредно",
   "advice": "Всем сократить длительную интенсивную активность; чувствительным группам избегать её."
  },
- "alerts": [
-  {
-   "station_id": 19811366,
-   "name": "Zharokov - Mynbayev st.",
-   "pm25": 57.0,
-   "nowcast_pm25": 71.2,
-   "aqi_pm25": 162,
-   "pm10": 82.65,
-   "nowcast_pm10": 97.0,
-   "aqi_pm10": 72,
-   "aqi_pm": 162,
-   "aqi_components": [
-    "pm25",
-    "pm10"
-   ],
-   "dominant": "pm25",
-   "hour_utc": "2026-12-21T01:00:00Z",
-   "delta": {
-    "pm25_1h": -19.6,
-    "aqi_pm_1h": -6,
-    "pm25_2h": -27.9,
-    "aqi_pm_2h": -8,
-    "pm25_3h": -24.5,
-    "aqi_pm_3h": -6
-   },
-   "status": "better"
-  }
- ],
+ "alerts": [],
  "weather": {
   "Алматы (район ЖК Арай)": {
    "model_time_utc": "2026-12-21T02:00:00Z",
