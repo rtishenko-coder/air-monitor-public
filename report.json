@@ -1,81 +1,81 @@
 {
- "run_utc": "2026-12-25T17:05:32Z",
- "run_local": "2026-12-25T22:05:32+05:00",
+ "run_utc": "2026-12-25T17:46:21Z",
+ "run_local": "2026-12-25T22:46:21+05:00",
  "last_completed_hour_start_utc": "2026-12-25T16:00:00Z",
  "city_almaty": {
   "pm25": {
-   "count": 142,
-   "median": 90.7,
-   "mean": 95.91,
+   "count": 141,
+   "median": 94.5,
+   "mean": 93.6,
    "min": 0.0,
-   "max": 294.2,
+   "max": 252.8,
    "zero_count": 1,
-   "oldest_measurement_utc": "2026-12-25T16:41:46Z",
-   "newest_measurement_utc": "2026-12-25T17:04:53Z",
-   "available_valid": 142,
+   "oldest_measurement_utc": "2026-12-25T17:03:24Z",
+   "newest_measurement_utc": "2026-12-25T17:45:59Z",
+   "available_valid": 141,
    "excluded_not_fresh": 0
   },
   "pm10": {
    "count": 144,
-   "median": 122.55,
-   "mean": 129.97,
+   "median": 125.1,
+   "mean": 126.53,
    "min": 0.0,
-   "max": 320.9,
+   "max": 293.9,
    "zero_count": 1,
-   "oldest_measurement_utc": "2026-12-25T16:41:46Z",
-   "newest_measurement_utc": "2026-12-25T17:04:53Z",
+   "oldest_measurement_utc": "2026-12-25T17:03:24Z",
+   "newest_measurement_utc": "2026-12-25T17:45:59Z",
    "available_valid": 144,
    "excluded_not_fresh": 0
   },
   "atmp": {
    "count": 144,
-   "median": -1.25,
-   "mean": -1.81,
-   "min": -17.98,
-   "max": 5.1,
+   "median": -1.3,
+   "mean": -1.85,
+   "min": -17.26,
+   "max": 3.8,
    "zero_count": 2,
-   "oldest_measurement_utc": "2026-12-25T16:41:46Z",
-   "newest_measurement_utc": "2026-12-25T17:04:53Z",
+   "oldest_measurement_utc": "2026-12-25T17:03:24Z",
+   "newest_measurement_utc": "2026-12-25T17:45:59Z",
    "available_valid": 144,
    "excluded_not_fresh": 0
   },
   "rhum": {
    "count": 144,
    "median": 39.0,
-   "mean": 39.94,
+   "mean": 40.07,
    "min": 19.0,
    "max": 100.0,
    "zero_count": 0,
-   "oldest_measurement_utc": "2026-12-25T16:41:46Z",
-   "newest_measurement_utc": "2026-12-25T17:04:53Z",
+   "oldest_measurement_utc": "2026-12-25T17:03:24Z",
+   "newest_measurement_utc": "2026-12-25T17:45:59Z",
    "available_valid": 144,
    "excluded_not_fresh": 0
   },
   "scope": "Approximate Almaty bounding box; not administrative polygon",
   "sources": {
    "AirGradient": 138,
-   "SensorCommunity": 4
+   "SensorCommunity": 3
   }
  },
  "local_pm25_2km": {
   "count": 7,
-  "median": 80.7,
-  "mean": 94.61,
-  "min": 72.4,
-  "max": 141.8,
+  "median": 104.6,
+  "mean": 105.67,
+  "min": 57.0,
+  "max": 144.7,
   "zero_count": 0,
-  "oldest_measurement_utc": "2026-12-25T16:56:09Z",
-  "newest_measurement_utc": "2026-12-25T17:03:43Z"
+  "oldest_measurement_utc": "2026-12-25T17:38:10Z",
+  "newest_measurement_utc": "2026-12-25T17:44:45Z"
  },
  "local_pm25_nearest3": {
   "count": 3,
-  "median": 80.7,
-  "mean": 98.3,
-  "min": 72.4,
-  "max": 141.8,
+  "median": 110.4,
+  "mean": 104.03,
+  "min": 57.0,
+  "max": 144.7,
   "zero_count": 0,
-  "oldest_measurement_utc": "2026-12-25T16:56:09Z",
-  "newest_measurement_utc": "2026-12-25T16:59:44Z"
+  "oldest_measurement_utc": "2026-12-25T17:41:09Z",
+  "newest_measurement_utc": "2026-12-25T17:44:45Z"
  },
  "local_stations": [
   {
@@ -90,8 +90,8 @@
      "name": "Zharokov - Mynbayev st.",
      "latitude": 43.2374,
      "longitude": 76.8995,
-     "time": "2026-12-25T16:56:09Z",
-     "value": 141.8,
+     "time": "2026-12-25T17:41:09Z",
+     "value": 144.7,
      "distance_m": 80
     },
     "pm10": {
@@ -100,8 +100,8 @@
      "name": "Zharokov - Mynbayev st.",
      "latitude": 43.2374,
      "longitude": 76.8995,
-     "time": "2026-12-25T16:56:09Z",
-     "value": 184.8,
+     "time": "2026-12-25T17:41:09Z",
+     "value": 189.4,
      "distance_m": 80
     },
     "atmp": {
@@ -110,8 +110,8 @@
      "name": "Zharokov - Mynbayev st.",
      "latitude": 43.2374,
      "longitude": 76.8995,
-     "time": "2026-12-25T16:56:09Z",
-     "value": -0.1,
+     "time": "2026-12-25T17:41:09Z",
+     "value": -0.2,
      "distance_m": 80
     },
     "rhum": {
@@ -120,12 +120,12 @@
      "name": "Zharokov - Mynbayev st.",
      "latitude": 43.2374,
      "longitude": 76.8995,
-     "time": "2026-12-25T16:56:09Z",
+     "time": "2026-12-25T17:41:09Z",
      "value": 41.0,
      "distance_m": 80
     }
    },
-   "pm25_pm10_ratio": 0.7673,
+   "pm25_pm10_ratio": 0.764,
    "hourly": {
     "pm25": 139.5,
     "nowcast_pm25": 115.2,
@@ -166,8 +166,8 @@
      "name": "№12 Qalalyq emhana",
      "latitude": 43.2355,
      "longitude": 76.9113,
-     "time": "2026-12-25T16:59:44Z",
-     "value": 72.4,
+     "time": "2026-12-25T17:44:45Z",
+     "value": 57.0,
      "distance_m": 1016
     },
     "pm10": {
@@ -176,8 +176,8 @@
      "name": "№12 Qalalyq emhana",
      "latitude": 43.2355,
      "longitude": 76.9113,
-     "time": "2026-12-25T16:59:44Z",
-     "value": 104.6,
+     "time": "2026-12-25T17:44:45Z",
+     "value": 84.5,
      "distance_m": 1016
     },
     "atmp": {
@@ -186,8 +186,8 @@
      "name": "№12 Qalalyq emhana",
      "latitude": 43.2355,
      "longitude": 76.9113,
-     "time": "2026-12-25T16:59:44Z",
-     "value": -3.7,
+     "time": "2026-12-25T17:44:45Z",
+     "value": -3.8,
      "distance_m": 1016
     },
     "rhum": {
@@ -196,12 +196,12 @@
      "name": "№12 Qalalyq emhana",
      "latitude": 43.2355,
      "longitude": 76.9113,
-     "time": "2026-12-25T16:59:44Z",
+     "time": "2026-12-25T17:44:45Z",
      "value": 43.0,
      "distance_m": 1016
     }
    },
-   "pm25_pm10_ratio": 0.6922,
+   "pm25_pm10_ratio": 0.6746,
    "hourly": {
     "pm25": 73.3,
     "nowcast_pm25": 72.3,
@@ -239,8 +239,8 @@
      "name": "Jambyl – Nurmaqov",
      "latitude": 43.2452,
      "longitude": 76.9075,
-     "time": "2026-12-25T16:59:44Z",
-     "value": 80.7,
+     "time": "2026-12-25T17:44:45Z",
+     "value": 110.4,
      "distance_m": 1162
     },
     "pm10": {
@@ -249,8 +249,8 @@
      "name": "Jambyl – Nurmaqov",
      "latitude": 43.2452,
      "longitude": 76.9075,
-     "time": "2026-12-25T16:59:44Z",
-     "value": 113.2,
+     "time": "2026-12-25T17:44:45Z",
+     "value": 146.8,
      "distance_m": 1162
     },
     "atmp": {
@@ -259,8 +259,8 @@
      "name": "Jambyl – Nurmaqov",
      "latitude": 43.2452,
      "longitude": 76.9075,
-     "time": "2026-12-25T16:59:44Z",
-     "value": -0.6,
+     "time": "2026-12-25T17:44:45Z",
+     "value": -0.7,
      "distance_m": 1162
     },
     "rhum": {
@@ -269,12 +269,12 @@
      "name": "Jambyl – Nurmaqov",
      "latitude": 43.2452,
      "longitude": 76.9075,
-     "time": "2026-12-25T16:59:44Z",
-     "value": 40.0,
+     "time": "2026-12-25T17:44:45Z",
+     "value": 41.0,
      "distance_m": 1162
     }
    },
-   "pm25_pm10_ratio": 0.7129,
+   "pm25_pm10_ratio": 0.752,
    "hourly": {
     "pm25": 83.0,
     "nowcast_pm25": 71.1,
@@ -312,8 +312,8 @@
      "name": "Turğyt Özal – Yesenzhanov",
      "latitude": 43.2406,
      "longitude": 76.8824,
-     "time": "2026-12-25T17:01:58Z",
-     "value": 122.9,
+     "time": "2026-12-25T17:38:10Z",
+     "value": 129.5,
      "distance_m": 1400
     },
     "pm10": {
@@ -322,8 +322,8 @@
      "name": "Turğyt Özal – Yesenzhanov",
      "latitude": 43.2406,
      "longitude": 76.8824,
-     "time": "2026-12-25T17:01:58Z",
-     "value": 164.4,
+     "time": "2026-12-25T17:38:10Z",
+     "value": 173.1,
      "distance_m": 1400
     },
     "atmp": {
@@ -332,8 +332,8 @@
      "name": "Turğyt Özal – Yesenzhanov",
      "latitude": 43.2406,
      "longitude": 76.8824,
-     "time": "2026-12-25T17:01:58Z",
-     "value": -1.0,
+     "time": "2026-12-25T17:38:10Z",
+     "value": -0.9,
      "distance_m": 1400
     },
     "rhum": {
@@ -342,12 +342,12 @@
      "name": "Turğyt Özal – Yesenzhanov",
      "latitude": 43.2406,
      "longitude": 76.8824,
-     "time": "2026-12-25T17:01:58Z",
+     "time": "2026-12-25T17:38:10Z",
      "value": 41.0,
      "distance_m": 1400
     }
    },
-   "pm25_pm10_ratio": 0.7476,
+   "pm25_pm10_ratio": 0.7481,
    "hourly": {
     "pm25": 114.4,
     "nowcast_pm25": 94.9,
@@ -385,8 +385,8 @@
      "name": "Bögenbai Batyr – Vereŝagin",
      "latitude": 43.2487,
      "longitude": 76.887,
-     "time": "2026-12-25T17:03:43Z",
-     "value": 96.4,
+     "time": "2026-12-25T17:39:44Z",
+     "value": 104.6,
      "distance_m": 1633
     },
     "pm10": {
@@ -395,8 +395,8 @@
      "name": "Bögenbai Batyr – Vereŝagin",
      "latitude": 43.2487,
      "longitude": 76.887,
-     "time": "2026-12-25T17:03:43Z",
-     "value": 124.6,
+     "time": "2026-12-25T17:39:44Z",
+     "value": 135.7,
      "distance_m": 1633
     },
     "atmp": {
@@ -405,8 +405,8 @@
      "name": "Bögenbai Batyr – Vereŝagin",
      "latitude": 43.2487,
      "longitude": 76.887,
-     "time": "2026-12-25T17:03:43Z",
-     "value": 0.9,
+     "time": "2026-12-25T17:39:44Z",
+     "value": 0.7,
      "distance_m": 1633
     },
     "rhum": {
@@ -415,12 +415,12 @@
      "name": "Bögenbai Batyr – Vereŝagin",
      "latitude": 43.2487,
      "longitude": 76.887,
-     "time": "2026-12-25T17:03:43Z",
-     "value": 35.0,
+     "time": "2026-12-25T17:39:44Z",
+     "value": 36.0,
      "distance_m": 1633
     }
    },
-   "pm25_pm10_ratio": 0.7737,
+   "pm25_pm10_ratio": 0.7708,
    "hourly": {
     "pm25": 92.9,
     "nowcast_pm25": 78.5,
@@ -458,8 +458,8 @@
      "name": "Perzenthana (Basenov 2a)",
      "latitude": 43.2221,
      "longitude": 76.8994,
-     "time": "2026-12-25T16:58:07Z",
-     "value": 73.9,
+     "time": "2026-12-25T17:43:08Z",
+     "value": 90.0,
      "distance_m": 1640
     },
     "pm10": {
@@ -468,8 +468,8 @@
      "name": "Perzenthana (Basenov 2a)",
      "latitude": 43.2221,
      "longitude": 76.8994,
-     "time": "2026-12-25T16:58:07Z",
-     "value": 106.1,
+     "time": "2026-12-25T17:43:08Z",
+     "value": 117.2,
      "distance_m": 1640
     },
     "atmp": {
@@ -478,8 +478,8 @@
      "name": "Perzenthana (Basenov 2a)",
      "latitude": 43.2221,
      "longitude": 76.8994,
-     "time": "2026-12-25T16:58:07Z",
-     "value": 0.3,
+     "time": "2026-12-25T17:43:08Z",
+     "value": 0.2,
      "distance_m": 1640
     },
     "rhum": {
@@ -488,12 +488,12 @@
      "name": "Perzenthana (Basenov 2a)",
      "latitude": 43.2221,
      "longitude": 76.8994,
-     "time": "2026-12-25T16:58:07Z",
-     "value": 37.0,
+     "time": "2026-12-25T17:43:08Z",
+     "value": 38.0,
      "distance_m": 1640
     }
    },
-   "pm25_pm10_ratio": 0.6965,
+   "pm25_pm10_ratio": 0.7679,
    "hourly": {
     "pm25": 75.6,
     "nowcast_pm25": 68.7,
@@ -531,8 +531,8 @@
      "name": "Qazybek bi – Nurmaqov",
      "latitude": 43.2537,
      "longitude": 76.9064,
-     "time": "2026-12-25T17:02:14Z",
-     "value": 74.2,
+     "time": "2026-12-25T17:38:15Z",
+     "value": 103.5,
      "distance_m": 1971
     },
     "pm10": {
@@ -541,8 +541,8 @@
      "name": "Qazybek bi – Nurmaqov",
      "latitude": 43.2537,
      "longitude": 76.9064,
-     "time": "2026-12-25T17:02:14Z",
-     "value": 109.0,
+     "time": "2026-12-25T17:38:15Z",
+     "value": 145.2,
      "distance_m": 1971
     },
     "atmp": {
@@ -551,8 +551,8 @@
      "name": "Qazybek bi – Nurmaqov",
      "latitude": 43.2537,
      "longitude": 76.9064,
-     "time": "2026-12-25T17:02:14Z",
-     "value": -0.4,
+     "time": "2026-12-25T17:38:15Z",
+     "value": -0.5,
      "distance_m": 1971
     },
     "rhum": {
@@ -561,12 +561,12 @@
      "name": "Qazybek bi – Nurmaqov",
      "latitude": 43.2537,
      "longitude": 76.9064,
-     "time": "2026-12-25T17:02:14Z",
+     "time": "2026-12-25T17:38:15Z",
      "value": 38.0,
      "distance_m": 1971
     }
    },
-   "pm25_pm10_ratio": 0.6807,
+   "pm25_pm10_ratio": 0.7128,
    "hourly": {
     "pm25": 76.9,
     "nowcast_pm25": 78.5,
@@ -605,8 +605,8 @@
     "name": "Zharokov - Mynbayev st.",
     "latitude": 43.2374,
     "longitude": 76.8995,
-    "time": "2026-12-25T16:56:09Z",
-    "value": 141.8,
+    "time": "2026-12-25T17:41:09Z",
+    "value": 144.7,
     "distance_m": 80
    },
    "pm10": {
@@ -615,8 +615,8 @@
     "name": "Zharokov - Mynbayev st.",
     "latitude": 43.2374,
     "longitude": 76.8995,
-    "time": "2026-12-25T16:56:09Z",
-    "value": 184.8,
+    "time": "2026-12-25T17:41:09Z",
+    "value": 189.4,
     "distance_m": 80
    },
    "atmp": {
@@ -625,8 +625,8 @@
     "name": "Zharokov - Mynbayev st.",
     "latitude": 43.2374,
     "longitude": 76.8995,
-    "time": "2026-12-25T16:56:09Z",
-    "value": -0.1,
+    "time": "2026-12-25T17:41:09Z",
+    "value": -0.2,
     "distance_m": 80
    },
    "rhum": {
@@ -635,12 +635,12 @@
     "name": "Zharokov - Mynbayev st.",
     "latitude": 43.2374,
     "longitude": 76.8995,
-    "time": "2026-12-25T16:56:09Z",
+    "time": "2026-12-25T17:41:09Z",
     "value": 41.0,
     "distance_m": 80
    }
   },
-  "pm25_pm10_ratio": 0.7673,
+  "pm25_pm10_ratio": 0.764,
   "hourly": {
    "pm25": 139.5,
    "nowcast_pm25": 115.2,
@@ -672,15 +672,15 @@
  "alerts": [],
  "weather": {
   "Алматы (район ЖК Арай)": {
-   "model_time_utc": "2026-12-25T17:00:00Z",
+   "model_time_utc": "2026-12-25T17:45:00Z",
    "source": "Open-Meteo (model)",
    "interval_seconds": 900,
    "values": {
-    "temperature_2m": -15.1,
-    "relative_humidity_2m": 67.0,
-    "wind_speed_10m": 0.81,
-    "wind_direction_10m": 150.0,
-    "surface_pressure": 701.46,
+    "temperature_2m": -16.1,
+    "relative_humidity_2m": 70.0,
+    "wind_speed_10m": 2.3,
+    "wind_direction_10m": 297.0,
+    "surface_pressure": 700.18,
     "precipitation": 0.0
    },
    "units": {
