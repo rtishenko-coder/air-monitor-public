@@ -1,53 +1,53 @@
 {
- "run_utc": "2026-12-30T15:05:37Z",
- "run_local": "2026-12-30T20:05:37+05:00",
+ "run_utc": "2026-12-30T15:11:37Z",
+ "run_local": "2026-12-30T20:11:37+05:00",
  "last_completed_hour_start_utc": "2026-12-30T14:00:00Z",
  "city_almaty": {
   "pm25": {
    "count": 142,
-   "median": 69.27000000000001,
-   "mean": 71.28,
+   "median": 68.9,
+   "mean": 71.2,
    "min": 0.0,
    "max": 160.9,
    "zero_count": 2,
-   "oldest_measurement_utc": "2026-12-30T14:47:33Z",
-   "newest_measurement_utc": "2026-12-30T15:04:57Z",
+   "oldest_measurement_utc": "2026-12-30T14:51:33Z",
+   "newest_measurement_utc": "2026-12-30T15:10:56Z",
    "available_valid": 142,
    "excluded_not_fresh": 0
   },
   "pm10": {
    "count": 142,
-   "median": 103.6,
-   "mean": 100.83,
+   "median": 102.9,
+   "mean": 100.84,
    "min": 0.0,
    "max": 218.8,
    "zero_count": 2,
-   "oldest_measurement_utc": "2026-12-30T14:47:33Z",
-   "newest_measurement_utc": "2026-12-30T15:04:57Z",
+   "oldest_measurement_utc": "2026-12-30T14:51:33Z",
+   "newest_measurement_utc": "2026-12-30T15:10:56Z",
    "available_valid": 142,
    "excluded_not_fresh": 0
   },
   "atmp": {
    "count": 143,
    "median": -1.1,
-   "mean": -1.52,
-   "min": -15.97,
+   "mean": -1.55,
+   "min": -16.44,
    "max": 3.3,
-   "zero_count": 2,
-   "oldest_measurement_utc": "2026-12-30T14:47:33Z",
-   "newest_measurement_utc": "2026-12-30T15:04:57Z",
+   "zero_count": 1,
+   "oldest_measurement_utc": "2026-12-30T14:51:33Z",
+   "newest_measurement_utc": "2026-12-30T15:10:56Z",
    "available_valid": 143,
    "excluded_not_fresh": 0
   },
   "rhum": {
    "count": 143,
    "median": 40.0,
-   "mean": 40.51,
+   "mean": 40.53,
    "min": 19.0,
    "max": 100.0,
    "zero_count": 0,
-   "oldest_measurement_utc": "2026-12-30T14:47:33Z",
-   "newest_measurement_utc": "2026-12-30T15:04:57Z",
+   "oldest_measurement_utc": "2026-12-30T14:51:33Z",
+   "newest_measurement_utc": "2026-12-30T15:10:56Z",
    "available_valid": 143,
    "excluded_not_fresh": 0
   },
@@ -61,12 +61,12 @@
  "local_pm25_2km": {
   "count": 7,
   "median": 85.5,
-  "mean": 82.57,
-  "min": 70.1,
+  "mean": 82.41,
+  "min": 69.0,
   "max": 98.8,
   "zero_count": 0,
-  "oldest_measurement_utc": "2026-12-30T14:57:54Z",
-  "newest_measurement_utc": "2026-12-30T15:04:57Z"
+  "oldest_measurement_utc": "2026-12-30T15:02:09Z",
+  "newest_measurement_utc": "2026-12-30T15:06:54Z"
  },
  "local_pm25_nearest3": {
   "count": 3,
@@ -386,8 +386,8 @@
      "name": "Bögenbai Batyr – Vereŝagin",
      "latitude": 43.2487,
      "longitude": 76.887,
-     "time": "2026-12-30T14:57:54Z",
-     "value": 70.1,
+     "time": "2026-12-30T15:06:54Z",
+     "value": 69.0,
      "distance_m": 1633
     },
     "pm10": {
@@ -396,8 +396,8 @@
      "name": "Bögenbai Batyr – Vereŝagin",
      "latitude": 43.2487,
      "longitude": 76.887,
-     "time": "2026-12-30T14:57:54Z",
-     "value": 103.7,
+     "time": "2026-12-30T15:06:54Z",
+     "value": 101.3,
      "distance_m": 1633
     },
     "atmp": {
@@ -406,7 +406,7 @@
      "name": "Bögenbai Batyr – Vereŝagin",
      "latitude": 43.2487,
      "longitude": 76.887,
-     "time": "2026-12-30T14:57:54Z",
+     "time": "2026-12-30T15:06:54Z",
      "value": 0.9,
      "distance_m": 1633
     },
@@ -416,12 +416,12 @@
      "name": "Bögenbai Batyr – Vereŝagin",
      "latitude": 43.2487,
      "longitude": 76.887,
-     "time": "2026-12-30T14:57:54Z",
+     "time": "2026-12-30T15:06:54Z",
      "value": 35.0,
      "distance_m": 1633
     }
    },
-   "pm25_pm10_ratio": 0.676,
+   "pm25_pm10_ratio": 0.6811,
    "hourly": {
     "pm25": 71.5,
     "nowcast_pm25": 68.5,
