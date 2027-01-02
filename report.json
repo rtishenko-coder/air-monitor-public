@@ -1,53 +1,53 @@
 {
- "run_utc": "2027-01-02T05:11:54Z",
- "run_local": "2027-01-02T10:11:54+05:00",
+ "run_utc": "2027-01-02T05:12:56Z",
+ "run_local": "2027-01-02T10:12:56+05:00",
  "last_completed_hour_start_utc": "2027-01-02T04:00:00Z",
  "city_almaty": {
   "pm25": {
    "count": 142,
-   "median": 48.15,
-   "mean": 50.67,
-   "min": 2.9,
+   "median": 48.2,
+   "mean": 50.59,
+   "min": 0.0,
    "max": 385.9,
-   "zero_count": 0,
+   "zero_count": 1,
    "oldest_measurement_utc": "2027-01-02T04:54:05Z",
-   "newest_measurement_utc": "2027-01-02T05:10:48Z",
+   "newest_measurement_utc": "2027-01-02T05:11:57Z",
    "available_valid": 142,
    "excluded_not_fresh": 0
   },
   "pm10": {
    "count": 142,
    "median": 71.45,
-   "mean": 71.7,
-   "min": 0.5,
+   "mean": 71.65,
+   "min": 0.0,
    "max": 386.9,
-   "zero_count": 0,
+   "zero_count": 1,
    "oldest_measurement_utc": "2027-01-02T04:54:05Z",
-   "newest_measurement_utc": "2027-01-02T05:10:48Z",
+   "newest_measurement_utc": "2027-01-02T05:11:57Z",
    "available_valid": 142,
    "excluded_not_fresh": 0
   },
   "atmp": {
    "count": 143,
    "median": 6.2,
-   "mean": 6.69,
+   "mean": 6.74,
    "min": -7.08,
    "max": 16.5,
    "zero_count": 0,
    "oldest_measurement_utc": "2027-01-02T04:54:05Z",
-   "newest_measurement_utc": "2027-01-02T05:10:48Z",
+   "newest_measurement_utc": "2027-01-02T05:11:57Z",
    "available_valid": 143,
    "excluded_not_fresh": 0
   },
   "rhum": {
    "count": 143,
    "median": 36.0,
-   "mean": 36.39,
+   "mean": 36.3,
    "min": 20.0,
    "max": 100.0,
    "zero_count": 0,
    "oldest_measurement_utc": "2027-01-02T04:54:05Z",
-   "newest_measurement_utc": "2027-01-02T05:10:48Z",
+   "newest_measurement_utc": "2027-01-02T05:11:57Z",
    "available_valid": 143,
    "excluded_not_fresh": 0
   },
@@ -61,22 +61,22 @@
  "local_pm25_2km": {
   "count": 7,
   "median": 46.9,
-  "mean": 47.03,
+  "mean": 47.16,
   "min": 44.4,
   "max": 48.8,
   "zero_count": 0,
-  "oldest_measurement_utc": "2027-01-02T05:02:49Z",
-  "newest_measurement_utc": "2027-01-02T05:09:23Z"
+  "oldest_measurement_utc": "2027-01-02T05:04:16Z",
+  "newest_measurement_utc": "2027-01-02T05:11:49Z"
  },
  "local_pm25_nearest3": {
   "count": 3,
-  "median": 47.9,
-  "mean": 47.03,
+  "median": 48.8,
+  "mean": 47.33,
   "min": 44.4,
   "max": 48.8,
   "zero_count": 0,
-  "oldest_measurement_utc": "2027-01-02T05:02:49Z",
-  "newest_measurement_utc": "2027-01-02T05:09:23Z"
+  "oldest_measurement_utc": "2027-01-02T05:08:00Z",
+  "newest_measurement_utc": "2027-01-02T05:11:49Z"
  },
  "local_stations": [
   {
@@ -91,8 +91,8 @@
      "name": "Zharokov - Mynbayev st.",
      "latitude": 43.2374,
      "longitude": 76.8995,
-     "time": "2027-01-02T05:02:49Z",
-     "value": 47.9,
+     "time": "2027-01-02T05:11:49Z",
+     "value": 48.8,
      "distance_m": 80
     },
     "pm10": {
@@ -101,8 +101,8 @@
      "name": "Zharokov - Mynbayev st.",
      "latitude": 43.2374,
      "longitude": 76.8995,
-     "time": "2027-01-02T05:02:49Z",
-     "value": 71.4,
+     "time": "2027-01-02T05:11:49Z",
+     "value": 72.3,
      "distance_m": 80
     },
     "atmp": {
@@ -111,7 +111,7 @@
      "name": "Zharokov - Mynbayev st.",
      "latitude": 43.2374,
      "longitude": 76.8995,
-     "time": "2027-01-02T05:02:49Z",
+     "time": "2027-01-02T05:11:49Z",
      "value": 5.4,
      "distance_m": 80
     },
@@ -121,12 +121,12 @@
      "name": "Zharokov - Mynbayev st.",
      "latitude": 43.2374,
      "longitude": 76.8995,
-     "time": "2027-01-02T05:02:49Z",
-     "value": 39.0,
+     "time": "2027-01-02T05:11:49Z",
+     "value": 38.0,
      "distance_m": 80
     }
    },
-   "pm25_pm10_ratio": 0.6709,
+   "pm25_pm10_ratio": 0.675,
    "hourly": {
     "pm25": 47.8,
     "nowcast_pm25": 43.7,
@@ -606,8 +606,8 @@
     "name": "Zharokov - Mynbayev st.",
     "latitude": 43.2374,
     "longitude": 76.8995,
-    "time": "2027-01-02T05:02:49Z",
-    "value": 47.9,
+    "time": "2027-01-02T05:11:49Z",
+    "value": 48.8,
     "distance_m": 80
    },
    "pm10": {
@@ -616,8 +616,8 @@
     "name": "Zharokov - Mynbayev st.",
     "latitude": 43.2374,
     "longitude": 76.8995,
-    "time": "2027-01-02T05:02:49Z",
-    "value": 71.4,
+    "time": "2027-01-02T05:11:49Z",
+    "value": 72.3,
     "distance_m": 80
    },
    "atmp": {
@@ -626,7 +626,7 @@
     "name": "Zharokov - Mynbayev st.",
     "latitude": 43.2374,
     "longitude": 76.8995,
-    "time": "2027-01-02T05:02:49Z",
+    "time": "2027-01-02T05:11:49Z",
     "value": 5.4,
     "distance_m": 80
    },
@@ -636,12 +636,12 @@
     "name": "Zharokov - Mynbayev st.",
     "latitude": 43.2374,
     "longitude": 76.8995,
-    "time": "2027-01-02T05:02:49Z",
-    "value": 39.0,
+    "time": "2027-01-02T05:11:49Z",
+    "value": 38.0,
     "distance_m": 80
    }
   },
-  "pm25_pm10_ratio": 0.6709,
+  "pm25_pm10_ratio": 0.675,
   "hourly": {
    "pm25": 47.8,
    "nowcast_pm25": 43.7,
